@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ألغاز بايثون: امتحان لكل قسم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fs:17px;--nav-h:52px;color-scheme:dark;
+    --bg:#0d131b;--card:#141d29;--card2:#111923;--line:#243446;--line2:#1b2837;
+    --text:#d3dfec;--dim:#8ea3b9;--strong:#eef4fa;
+    --accent:#56c4e8;--accent-rgb:86,196,232;
+    --green:#52d6a2;--green-rgb:82,214,162;
+    --orange:#f2a65a;--orange-rgb:242,166,90;
+    --red:#f0728a;--red-rgb:240,114,138;
+    --yellow:#e8d98a;
+    --code-bg:#0a1018;--code-line:#1e2e40;
+    --k:#c792ea;--s:#a8d8a0;--c:#71869b;--n:#f2a65a;--f:#82aaff;--b:#56c4e8;
+  }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#f5f2ea;--card:#fffdf8;--card2:#fbf8f1;--line:#d9d2c2;--line2:#e7e1d3;
+    --text:#2a3340;--dim:#667084;--strong:#0f1722;
+    --accent:#0a7898;--accent-rgb:10,120,152;
+    --green:#157a4f;--green-rgb:21,122,79;
+    --orange:#b4600a;--orange-rgb:180,96,10;
+    --red:#c0314b;--red-rgb:192,49,75;
+    --yellow:#8a6d00;
+    --code-bg:#f3efe4;--code-line:#ddd5c3;
+    --k:#7c3aed;--s:#15803d;--c:#7a8696;--n:#b45309;--f:#1d4ed8;--b:#0a7898;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:'Tajawal',Tahoma,sans-serif;font-size:16px;line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px);transition:background .25s,color .25s}
+
+  header{position:relative;text-align:center;padding:calc(38px + env(safe-area-inset-top,0px)) 20px 34px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,rgba(var(--accent-rgb),.07),transparent 80%)}
+  .header-tag{display:inline-block;font-family:'Fira Code',monospace;font-size:11px;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.5);padding:2px 12px;border-radius:3px;letter-spacing:2px;margin-bottom:14px}
+  header h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;color:var(--strong);line-height:1.3;margin-bottom:8px}
+  header h1 span{color:var(--accent)}
+  .header-subtitle{color:var(--dim);font-size:14px;font-family:'Fira Code',monospace}
+  .header-badge-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .badge{background:rgba(var(--accent-rgb),.08);border:1px solid rgba(var(--accent-rgb),.22);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--accent)}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:env(safe-area-inset-top,0px) 16px 0;overflow-x:auto;white-space:nowrap}
+  .nav-inner{display:flex;justify-content:center;max-width:960px;margin:0 auto}
+  .tab{background:none;border:0;border-bottom:2px solid transparent;padding:13px 20px;font-size:15px;color:var(--dim);cursor:pointer;transition:color .2s,border-color .2s;font-family:'Tajawal',sans-serif;font-weight:700}
+  .tab:hover{color:var(--accent)}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .wrapper{max-width:960px;margin:0 auto;padding:0 18px 90px}
+  .sec-divider{display:flex;align-items:center;gap:16px;margin:34px 0 20px}
+  .sec-num{font-family:'Fira Code',monospace;font-size:12px;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.5);padding:3px 10px;border-radius:3px;white-space:nowrap;flex-shrink:0}
+  .sec-line{flex:1;height:1px;background:var(--line2)}
+  .sec-title{font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--strong);margin-bottom:2px;line-height:1.5}
+  .sec-subtitle{font-family:'Fira Code',monospace;font-size:12.5px;color:var(--dim)}
+
+  .note-box{border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14.5px;display:flex;align-items:flex-start;gap:10px}
+  .note-box .icon{font-size:18px;flex-shrink:0;margin-top:2px}
+  .note-cyan{background:rgba(var(--accent-rgb),.08);border:1px solid rgba(var(--accent-rgb),.22);color:var(--text)}
+  .note-orange{background:rgba(var(--orange-rgb),.09);border:1px solid rgba(var(--orange-rgb),.28);color:var(--text)}
+
+  .modes{display:flex;gap:10px;margin:0 0 18px}
+  .mode-btn{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--dim);font-family:'Tajawal',sans-serif;font-size:15.5px;font-weight:700;cursor:pointer;transition:all .2s}
+  .mode-btn:hover{border-color:var(--accent);color:var(--strong)}
+  .mode-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+
+  /* ---------- code ---------- */
+  pre{padding:16px 18px;overflow-x:auto;font-family:'Fira Code',monospace;font-size:calc(var(--fs) - 3px);line-height:1.75;color:var(--text);text-align:left;tab-size:4}
+  pre .k{color:var(--k)} pre .s{color:var(--s)} pre .c{color:var(--c);font-style:italic}
+  pre .n{color:var(--n)} pre .f{color:var(--f)} pre .b{color:var(--b)}
+  .code-wrap{background:var(--code-bg);border:1px solid var(--code-line);border-radius:8px;margin:10px 0;overflow:hidden;direction:ltr}
+  .code-header{background:rgba(var(--accent-rgb),.06);border-bottom:1px solid var(--code-line);padding:5px 14px;font-family:'Fira Code',monospace;font-size:11px;color:var(--dim);letter-spacing:1.5px}
+
+  /* ---------- guide ---------- */
+  .guide{font-size:var(--fs);line-height:2}
+  .toc{display:flex;gap:8px;overflow-x:auto;position:sticky;top:var(--nav-h);z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);padding:10px 2px;margin:0 0 4px;border-bottom:1px solid var(--line2);scrollbar-width:thin}
+  .chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 14px;color:var(--dim);font-family:'Tajawal',sans-serif;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:all .2s}
+  .chip:hover{color:var(--accent);border-color:rgba(var(--accent-rgb),.5)}
+  .chip.on{background:rgba(var(--accent-rgb),.14);border-color:var(--accent);color:var(--accent);font-weight:700}
+  .guide section{margin-top:22px;padding:22px 26px 20px;background:var(--card2);border:1px solid var(--line2);border-radius:12px;scroll-margin-top:calc(var(--nav-h) + 62px)}
+  .guide h2{font-size:clamp(20px,2.8vw,24px);font-weight:800;color:var(--strong);margin:0 0 14px;padding-inline-start:14px;border-inline-start:4px solid var(--accent);line-height:1.6}
+  .guide h3{font-size:calc(var(--fs) - .5px);font-weight:700;color:var(--accent);margin:28px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .guide h2+h3{margin-top:10px}
+  .guide p,.guide li{color:var(--text);max-width:72ch}
+  .guide p{margin:8px 0}
+  .guide ul,.guide ol{padding-inline-start:26px;margin:8px 0}
+  .guide li{margin-bottom:6px}
+  .guide li::marker{color:var(--accent)}
+  .guide .box{background:rgba(var(--accent-rgb),.06);border:1px solid rgba(var(--accent-rgb),.18);border-inline-start:4px solid var(--accent);border-radius:8px;padding:14px 20px;margin:14px 0}
+  .guide .box ul,.guide .box ol{margin:0}
+  .guide .box.warn{background:rgba(var(--orange-rgb),.09);border-color:rgba(var(--orange-rgb),.3);border-inline-start:4px solid var(--orange);color:var(--text)}
+  .guide .box.warn b:first-child{color:var(--orange)}
+  .guide pre{background:var(--code-bg);border:1px solid var(--code-line);border-radius:8px;margin:12px 0;direction:ltr;text-align:left}
+  .guide code{font-family:'Fira Code',monospace;font-size:.78em;background:rgba(var(--accent-rgb),.1);color:var(--accent);padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .guide pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+  .guide code.lg{white-space:normal;overflow-wrap:anywhere}
+  .guide b{color:var(--strong);font-weight:700}
+  .guide .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+  .guide table{width:100%;border-collapse:collapse;font-size:calc(var(--fs) - 2px);line-height:1.8}
+  .guide th{background:rgba(var(--accent-rgb),.12);color:var(--accent);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line);text-align:start}
+  .guide td{padding:9px 14px;border-top:1px solid var(--line2);vertical-align:top}
+  .guide tr:nth-child(even) td{background:rgba(var(--accent-rgb),.035)}
+  .guide tr:hover td{background:rgba(var(--accent-rgb),.07)}
+  .guide th+th,.guide td+td{border-inline-start:1px solid var(--line2)}
+  .guide details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:10px 18px}
+  .guide details[open]{border-color:rgba(var(--accent-rgb),.4)}
+  .guide summary{cursor:pointer;font-weight:700;color:var(--strong)}
+  .guide .pg{color:var(--dim);font-size:12px;font-family:'Fira Code',monospace;font-weight:400;margin-inline-start:6px}
+
+  /* ---------- quiz ---------- */
+  .quiz-box{background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:30px 26px;margin-top:22px}
+  .quiz-header{text-align:center;margin-bottom:24px}
+  .quiz-header h2{font-size:clamp(22px,3vw,26px);font-weight:800;color:var(--strong);margin-bottom:6px}
+  .quiz-header p{color:var(--dim);font-size:14.5px}
+  .prog{height:5px;background:var(--line2);border-radius:3px;margin-top:14px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .question-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:18px;transition:border-color .3s}
+  .question-card.answered-correct{border-color:var(--green)}
+  .question-card.answered-wrong{border-color:var(--red)}
+  .q-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .q-num{font-family:'Fira Code',monospace;font-size:13px;background:rgba(var(--accent-rgb),.1);color:var(--accent);border:1px solid rgba(var(--accent-rgb),.3);border-radius:4px;padding:2px 10px;flex-shrink:0;margin-top:3px}
+  .q-text{font-size:calc(var(--fs) - 1px);color:var(--strong);font-weight:600;line-height:1.7;flex:1;min-width:0}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option-btn{background:rgba(var(--accent-rgb),.03);border:1px solid var(--line);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'Tajawal',sans-serif;font-size:calc(var(--fs) - 2px);cursor:pointer;text-align:right;transition:all .2s;display:flex;align-items:center;gap:12px;line-height:1.6}
+  .option-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(var(--accent-rgb),.09);color:var(--strong)}
+  .opt-text{unicode-bidi:isolate}
+  .opt-letter{font-family:'Fira Code',monospace;font-size:12.5px;color:var(--dim);flex-shrink:0;width:24px;text-align:center}
+  .option-btn.correct{background:rgba(var(--green-rgb),.12);border-color:var(--green);color:var(--green)}
+  .option-btn.wrong{background:rgba(var(--red-rgb),.12);border-color:var(--red);color:var(--red)}
+  .option-btn:disabled{cursor:default}
+  .feedback{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:calc(var(--fs) - 2px);line-height:1.8;display:none}
+  .feedback.show{display:block}
+  .correct-fb{background:rgba(var(--green-rgb),.09);border:1px solid rgba(var(--green-rgb),.3);color:var(--text)}
+  .wrong-fb{background:rgba(var(--red-rgb),.09);border:1px solid rgba(var(--red-rgb),.3);color:var(--text)}
+  .quiz-result{text-align:center;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:26px;display:none}
+  .result-score{font-size:52px;font-weight:900;line-height:1;margin:12px 0}
+  .result-msg{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--strong)}
+  .result-detail{color:var(--dim);font-size:14.5px}
+  .retry-btn{background:rgba(var(--accent-rgb),.1);border:1px solid var(--accent);color:var(--accent);font-family:'Tajawal',sans-serif;font-size:15px;padding:9px 26px;border-radius:8px;cursor:pointer;margin:16px 6px 0;transition:all .2s}
+  .retry-btn:hover{background:rgba(var(--accent-rgb),.2)}
+
+  footer{border-top:1px solid var(--line2);padding:26px 20px;text-align:center;color:var(--dim);font-size:12.5px;font-family:'Fira Code',monospace}
+
+  /* ---------- floating tools ---------- */
+  .fab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:200}
+  .fab button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:all .2s;line-height:1}
+  .fab button:hover{border-color:var(--accent);color:var(--accent)}
+  .fab .sm{font-size:13px}
+
+  @media(max-width:600px){
+    .wrapper{padding:0 12px 90px}
+    .guide section{padding:16px 14px 14px;border-radius:10px}
+    .quiz-box{padding:20px 12px}
+    .question-card{padding:16px 14px}
+    .q-header{flex-direction:column;align-items:stretch;gap:8px}
+    .tab{padding:12px 14px}
+    .fab button{width:38px;height:38px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('pz-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('pz-fs');if(s)document.documentElement.style.setProperty('--fs',s+'px')}catch(e){}})();
+</script>
+</head>
+<body>
+<header>
+  <div class="header-tag">PYTHON · PUZZLES</div>
+  <h1>ألغاز بايثون<br><span>امتحان تفاعلي</span></h1>
+  <p class="header-subtitle">// Predict the Output — Programming II</p>
+  <div class="header-badge-row">
+    <span class="badge">المحاضرات 1 → 5</span>
+    <span class="badge">دليل + ألغاز لكل قسم</span>
+    <span class="badge">خرج واحد لكل كود</span>
+    <span class="badge">اختبار تفاعلي</span>
+  </div>
+</header>
+<nav><div class="nav-inner" id="tabs"></div></nav>
+<div class="wrapper" id="app"></div>
+<footer>// ألغاز بايثون · أقسام: 1-2 · 3-4 · 5 · اكتب الكود بيدك ثم شغّله</footer>
+<script>
+const Q='ما خرج الكود؟',E='ماذا يحدث عند تشغيل الكود؟';
+const EX={"l12": {"t": "المحاضرتان 1 و2: الأساسيات", "d": "العوامل، الشروط، الحلقات، البتات، match، واكتشاف الأخطاء", "guide": "<section id=\"b-var\">\n<h2>المتغيرات والإدخال والأنواع<\/h2>\n<pre><code>x = \"3\"                      # input() تعيد str دائماً\nprint(x * 2, int(x) * 2)     # 33 6\nprint(4 / 2, 5 // 2)         # 2.0 2\nprint(2 + 3.0)               # 5.0\nprint(bool(\"False\"), bool(\"\"))  # True False\nprint(int(3.9), round(3.9))  # 3 4\na = 13; b = 25; a = b\nprint(a, b)                  # 25 25\na, b = 1, 2\na, b = b, a + b\nprint(a, b)                  # 2 3<\/code><\/pre>\n<ul>\n<li>الاسم يبدأ بحرف أو <code>_<\/code>، بلا فراغات أو رموز، وليس كلمة محجوزة، وحالة الأحرف مهمة.<\/li>\n<li><code>int(\"3.5\")<\/code> يثير <code>ValueError<\/code>، و<code>\"x\" + 5<\/code> يثير <code>TypeError<\/code>.<\/li>\n<li><code>sum<\/code> تأخذ تسلسلاً: <code>sum([10, 15])<\/code>.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"b-op\">\n<h2>أولوية العمليات<\/h2>\n<p><code>()<\/code> ثم <code>**<\/code> ثم <code>* / // %<\/code> ثم <code>+ -<\/code> ثم الإزاحة ثم <code>&amp;<\/code> ثم <code>^<\/code> ثم <code>|<\/code> ثم المقارنات ثم <code>not<\/code> ثم <code>and<\/code> ثم <code>or<\/code>.<\/p>\n<pre><code>print(2 + 3 * 2 ** 2)        # 14\nprint(-7 // 2, -7 % 2)       # -4 1\nprint(True or False and False)  # True\nprint(0 or 7, 3 and 0)       # 7 0\nprint(65 &amp; 35, 65 | 35, 65 ^ 35)  # 1 99 98\nprint(5 &lt;&lt; 1, 5 &gt;&gt; 1)       # 10 2\nprint(bin(35), oct(35), hex(35))  # 0b100011 0o43 0x23<\/code><\/pre>\n<\/section>\n\n<section id=\"b-if\">\n<h2>الشرطيات و match<\/h2>\n<pre><code>t = 33\nif t &lt; 20: print(\"cold\")\nelif t &lt;= 33: print(\"nice\")       # nice\nelse: print(\"warm\")\nm = 10 if t &gt; 40 else 20\nprint(m)                          # 20\nop = \"+\"\nmatch op:\n    case \"+\": print(\"add\")        # add\n    case _: print(\"unknown\")<\/code><\/pre>\n<ul>\n<li>في سلسلة <code>if/elif<\/code> يُنفَّذ أول شرط صحيح فقط، وكل <code>if<\/code> جديدة سلسلة مستقلة.<\/li>\n<li><code>match<\/code> بلا <code>break<\/code>، و<code>case _<\/code> الحالة الافتراضية.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"b-loop\">\n<h2>الحلقات<\/h2>\n<pre><code>print(list(range(1, 5)))          # [1, 2, 3, 4]\nprint(list(range(5, 0, -2)))      # [5, 3, 1]\nfor i in range(0, 14):\n    if i % 4 == 0 and i &gt; 4: break\nprint(i)                          # 8\nfor i in range(0, 14):\n    if i % 4 == 0 and i &gt; 4: continue\n    if i &gt; 6: print(i, end=\" \")   # 7 9 10 11 13\nprint()\nn = 0\nwhile n &lt; 2:\n    n += 1\nelse:\n    print(\"else\", n)              # else 2<\/code><\/pre>\n<ul>\n<li><code>else<\/code> الحلقة تُنفَّذ إذا انتهت دون <code>break<\/code>.<\/li>\n<li>في <code>while<\/code>: إن سبق <code>continue<\/code> تعديلَ العداد فقد تصبح الحلقة لا نهائية.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"b-code\">\n<h2>أكواد تتبَّعها وتلاعَب بها<\/h2>\n<pre><code>a = 48; b = 18                # GCD\nwhile a != b:\n    if a &gt; b: a = a - b\n    else: b = b - a\nprint(a)                      # 6\ntotal = 0\nfor x in [4, 7, -1, 9]:       # يتوقف عند أول سالب\n    if x &lt; 0: break\n    total += x\nprint(total)                  # 11\nx = 2\nprint(eval(\"x**2 + 1\"))       # 5\na, b, c = 1, -3, 2\nd = b*b - 4*a*c\nprint(d, (-b - d**0.5) / (2*a))  # 1 1.0<\/code><\/pre>\n<\/section>\n\n<section id=\"b-err\">\n<h2>قائمة فحص الأخطاء<\/h2>\n<div class=\"tw\"><table>\n<tr><th>افحص<\/th><th>النتيجة<\/th><\/tr>\n<tr><td>نقطتان أو قوس أو تنصيص ناقص، <code>=<\/code> بدل <code>==<\/code> في الشرط<\/td><td><code>SyntaxError<\/code><\/td><\/tr>\n<tr><td>الإزاحة<\/td><td><code>IndentationError<\/code>، أو ناتج مختلف دون رسالة<\/td><\/tr>\n<tr><td>خطأ في كتابة اسم<\/td><td><code>NameError<\/code> عند القراءة، أما عند الإسناد فينشأ متغير جديد<\/td><\/tr>\n<tr><td>حدود <code>range<\/code>، <code>else<\/code> محذوفة، <code>break<\/code> مقابل <code>continue<\/code><\/td><td>ناتج خاطئ<\/td><\/tr>\n<\/table><\/div>\n<\/section>", "q": [["print(0.1 + 0.2 == 0.3)", "ما خرج الكود؟", ["False", "True", "خطأ (Error)", "None"], "الأعداد العشرية تُخزَّن تقريبياً: 0.1 + 0.2 تساوي 0.30000000000000004 تقريباً."], ["x = 5\nx += x\nx *= x\nprint(x)", "ما خرج الكود؟", ["100", "50", "25", "20"], "x = 10 ثم x = 10 * 10 = 100."], ["print(10 - 2 - 3 ** 2 // 2)", "ما خرج الكود؟", ["4", "5", "-1", "1"], "** أولاً: 9، ثم 9 // 2 = 4، ثم 10 - 2 - 4 = 4."], ["a = b = c = 8\nb += 1\nprint(a + b + c)", "ما خرج الكود؟", ["25", "27", "24", "26"], "الأعداد Immutable: b += 1 ينشئ قيمة جديدة 9 ولا يغيّر a وc."], ["print(True + True + False)", "ما خرج الكود؟", ["2", "True", "1", "خطأ (Error)"], "True تساوي 1 وFalse تساوي 0 في العمليات الحسابية."], ["print(5 // 2 * 2 + 5 % 2)", "ما خرج الكود؟", ["5", "4", "6", "2"], "// و* و% لها نفس الأولوية من اليسار: 2 * 2 + 1 = 5."], ["for i in range(5, 0, -2):\n    pass\nprint(i)", "ما خرج الكود؟", ["1", "0", "2", "3"], "القيم 5 ثم 3 ثم 1، وآخر قيمة تبقى في i."], ["n = 0\nfor i in range(1, 10):\n    if i % 3 == 0:\n        continue\n    if i % 4 == 0:\n        break\n    n += i\nprint(n)", "ما خرج الكود؟", ["3", "6", "10", "13"], "i = 1 و2 تُضافان (n = 3)، i = 3 يُتخطى، وعند i = 4 يُنفَّذ break."], ["i = 0\nwhile i < 3:\n    i += 1\n    continue\nelse:\n    i *= 10\nprint(i)", "ما خرج الكود؟", ["30", "3", "0", "خطأ (Error)"], "continue لا تمنع else. انتهت الحلقة طبيعياً دون break فنفّذت else: 3 * 10 = 30."], ["print(not 0 and 5)", "ما خرج الكود؟", ["5", "True", "False", "0"], "not 0 تساوي True، وand تعيد المعامل الثاني إذا كان الأول صحيحاً، أي 5."], ["print(7 & 3 | 8)", "ما خرج الكود؟", ["11", "3", "15", "8"], "& أعلى أولوية من |: 7 & 3 = 3، ثم 3 | 8 = 11."], ["x = 3\ny = x if x > 5 else x * 2 if x > 2 else 0\nprint(y)", "ما خرج الكود؟", ["6", "3", "0", "خطأ (Error)"], "الشرط الأول خاطئ، والثاني x > 2 صحيح فنعيد x * 2 = 6."], ["a = 5\nb = 3\na, b = b, a + b\nprint(a, b)", "ما خرج الكود؟", ["3 8", "3 5", "8 3", "5 8"], "يُحسب الطرف الأيمن كاملاً أولاً بالقيم القديمة: (3, 8)."], ["print(int('3.5'))", "ماذا يحدث عند تشغيل الكود؟", ["ValueError", "يطبع 3", "يطبع 4", "يطبع 3.5"], "int لا تحوّل نصاً عشرياً مباشرة، وتحتاج int(float(...))."], ["a = \"5\"   # كأنها من input()\nb = \"3\"\nprint(a + b, int(a) + int(b))", "ما خرج الكود؟", ["53 8", "8 8", "53 53", "TypeError"], "جمع النصوص دمج، وجمع الأعداد حساب."], ["print(-7 // 2, -7 % 2)", "ما خرج الكود؟", ["-4 1", "-3 -1", "-3 1", "-4 -1"], "// تقرّب نحو الأسفل، والباقي يأخذ إشارة المقسوم عليه."], ["x = 5\nif x = 5:\n    print(\"yes\")", "ماذا يحدث عند تشغيل الكود؟", ["SyntaxError", "yes", "لا يطبع شيئاً", "NameError"], "= للإسناد، والمقارنة تكون بـ =="], ["# المطلوب: مجموع الأعداد من 1 إلى 5\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)", "ما خرج الكود؟", ["10", "15", "5", "14"], "فخ منطقي: النهاية مستثناة. الصحيح range(1, 6)."], ["s = 0\nfor i in range(1, 4):\n    s += i\n    print(s, end=\" \")\nprint(s)", "ما خرج الكود؟", ["1 3 6 6", "6 6", "1 2 3 6", "6"], "print المزاحة داخل الحلقة تتكرر، والأخيرة خارجها."], ["for i in range(3):\n    if i == 5:\n        break\nelse:\n    print(\"done\", i)", "ما خرج الكود؟", ["done 2", "لا يطبع شيئاً", "done 3", "done 5"], "لم يُنفَّذ break، فتعمل else التابعة لـ for وقيمة i الأخيرة 2."], ["x = 15\nif x > 5:\n    print(\"A\", end=\"\")\nif x > 10:\n    print(\"B\", end=\"\")\nelif x > 12:\n    print(\"C\", end=\"\")\nelse:\n    print(\"D\", end=\"\")", "ما خرج الكود؟", ["AB", "A", "ABC", "ABD"], "if الثانية سلسلة مستقلة، وفيها يُنفَّذ أول شرط صحيح فقط."], ["op = \"B\"\nmatch op:\n    case \"b\":\n        print(1)\n    case _:\n        print(2)", "ما خرج الكود؟", ["2", "1", "1 ثم 2", "SyntaxError"], "المقارنة حساسة لحالة الأحرف، فتُنفَّذ الحالة الافتراضية."], ["a = 6\nb = 3\nprint(a & b, a | b, a ^ b, a << 1)", "ما خرج الكود؟", ["2 7 5 12", "2 7 5 7", "7 2 5 12", "True True False 12"], "6=110 و 3=011: ‏& تعطي 010، و| تعطي 111، و^ تعطي 101، والإزاحة تضاعف."], ["total = 0\nfor i in range(3):\n    Total = total + i\nprint(total)", "ما خرج الكود؟", ["0", "3", "NameError", "2"], "فخ مطبعي بلا رسالة خطأ: Total متغير آخر غير total."], ["x = 5\nif x > 3:\nprint(\"yes\")", "ماذا يحدث عند تشغيل الكود؟", ["IndentationError", "yes", "لا يطبع شيئاً", "NameError"], "كتلة if يجب أن تكون مزاحة."], ["2x = 10\nprint(2x)", "ماذا يحدث عند تشغيل الكود؟", ["SyntaxError", "10", "NameError", "2x"], "اسم المتغير لا يبدأ برقم، ومثله الكلمات المحجوزة كـ True."], ["# المطلوب: القاسم المشترك الأكبر\na = 20\nb = 8\nwhile a != b:\n    if a > b:\n        a = a - b\n    b = b - a\nprint(a)", "ما خرج الكود؟", ["حلقة لا نهائية", "4", "12", "0"], "حُذفت else فينفَّذ طرح b دائماً: (12, -4) ثم (16, -20) ولا يتساويان أبداً."], ["attempts = 3\nwhile attempts > 0:\n    attempts -= 1\n    if attempts == 1:\n        break\nelse:\n    print(\"No\", end=\" \")\nprint(attempts)", "ما خرج الكود؟", ["1", "No 1", "No 0", "0"], "break يتخطى else."], ["temps = 3\nwhile temps > 0:\n    attemps -= 1\nprint(temps)", "ماذا يحدث عند تشغيل الكود؟", ["NameError", "0", "3", "حلقة لا نهائية"], "خطأ مطبعي: attemps غير معرّف."]]}, "l34": {"t": "المحاضرتان 3 و4: السلاسل والملفات", "d": "التقطيع، الطرائق، التنسيق، قراءة وكتابة الملفات", "guide": "<section id=\"w-str\">\n<h2>الأدلة والتقطيع<\/h2>\n<pre><code>s = \"abcdefgh\"\nprint(s[0], s[-1])        # a h\nprint(s[3:6], s[3:6:2])   # def df\nprint(s[:3] + s[-3:])     # abcfgh\nprint(s[4:1:-2])          # ec\nprint(s[::-1])            # hgfedcba\nprint(len(s[5:99]))       # 3<\/code><\/pre>\n<ul>\n<li><code>s[len(s)]<\/code> يثير <code>IndexError<\/code>، أما التقطيع خارج الحدود فلا.<\/li>\n<li>السلسلة immutable: <code>s[0] = \"x\"<\/code> يثير <code>TypeError<\/code>.<\/li>\n<li><code>\\n<\/code> سطر جديد و<code>\\t<\/code> إزاحة، و<code>r\"...\"<\/code> تلغي مفعولهما.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"w-met\">\n<h2>العوامل والتوابع<\/h2>\n<pre><code>s = \"pYTHON is fun\"\nprint(s.capitalize())                  # Python is fun\nprint(s.title())                       # Python Is Fun\nprint(s.upper(), s)                    # PYTHON IS FUN pYTHON is fun\nprint(s.find(\"z\"), s.count(\"n\"))       # -1 1\nprint(s.index(\" \"), s.rindex(\" \"))     # 6 9\nprint(\"a-b\".split(\"-\"))                # ['a', 'b']\nprint(\",\".join([\"a\", \"b\"]))            # a,b\nprint(\"[\" + \"  x \".strip() + \"]\")      # [x]\nprint(\"abcd\" > \"ABCD\", \"5\" * 3)        # True 555\nprint(\"12\".isdigit(), \"1.5\".isdigit()) # True False<\/code><\/pre>\n<ul>\n<li>التابع لا يغيّر الأصل: اكتب <code>s = s.upper()<\/code>.<\/li>\n<li><code>find<\/code> تعيد <code>-1<\/code>، و<code>index<\/code> و<code>rindex<\/code> تثيران <code>ValueError<\/code>.<\/li>\n<li><code>input()<\/code> تعيد نصاً. و<code>\"x\" + 5<\/code> يثير <code>TypeError<\/code>.<\/li>\n<li>ترميز الكبيرة 65–90 والصغيرة 97–122 (<code>ord<\/code> و<code>chr<\/code>).<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"w-fmt\">\n<h2>صياغة السلاسل<\/h2>\n<pre><code>x = 123\nprint(\"[{:6d}]\".format(x))        # [   123]\nprint(\"[%06d]\" % x)               # [000123]\nprint(\"[{:10.3f}]\".format(3.14159))  # [     3.142]\nprint(\"{:,.2f}\".format(1234567.5))   # 1,234,567.50\nprint(\"{1}{0}\".format(\"a\", \"b\"))  # ba\nprint(\"%d and %s\" % (34, \"pen\"))  # 34 and pen\nprint(f\"{x + 1} points\")          # 124 points<\/code><\/pre>\n<\/section>\n\n<section id=\"w-math\">\n<h2>الدوال الرياضية<\/h2>\n<pre><code>import math\nprint(abs(-7.25), pow(4, 3))           # 7.25 64\nprint(math.sqrt(64))                   # 8.0\nprint(math.ceil(1.2), math.floor(1.8)) # 2 1\nprint(math.sin(math.pi / 6))           # 0.49999999999999994\nprint(math.degrees(math.pi / 2))       # 90.0<\/code><\/pre>\n<\/section>\n\n<section id=\"w-file\">\n<h2>الملفات النصية<\/h2>\n<div class=\"tw\"><table>\n<tr><th>النمط<\/th><th>المعنى<\/th><\/tr>\n<tr><td><code>\"r\"<\/code> / <code>\"r+\"<\/code><\/td><td>الافتراضي قراءة / قراءة وكتابة دون مسح<\/td><\/tr>\n<tr><td><code>\"w\"<\/code> / <code>\"w+\"<\/code><\/td><td>مسح المحتوى ثم كتابة / مع قراءة<\/td><\/tr>\n<tr><td><code>\"a\"<\/code> / <code>\"a+\"<\/code><\/td><td>إلحاق في النهاية / مع قراءة<\/td><\/tr>\n<\/table><\/div>\n<pre><code>f = open(\"g.txt\", \"w\")\nf.writelines([\"A\\n\", \"B\\n\"])\nf.write(\"C\")\nf.close()\nf = open(\"g.txt\")\nprint(repr(f.readline()))   # 'A\\n'\nprint(f.readlines())        # ['B\\n', 'C']\nprint(repr(f.read()))       # ''\nf.close()<\/code><\/pre>\n<p><code>write<\/code> و<code>writelines<\/code> لا تضيفان <code>\\n<\/code>. وتتوقف حلقة <code>readline<\/code> عندما تعيد <code>\"\"<\/code>. ويمكن المرور بـ <code>for line in f:<\/code>.<\/p>\n<\/section>\n\n<section id=\"w-err\">\n<h2>قائمة فحص الأخطاء<\/h2>\n<div class=\"tw\"><table>\n<tr><th>افحص<\/th><th>النتيجة<\/th><\/tr>\n<tr><td>تنصيص أو قوس أو <code>:<\/code> ناقص<\/td><td><code>SyntaxError<\/code><\/td><\/tr>\n<tr><td>حالة الأحرف في الأسماء (<code>Print<\/code>)<\/td><td><code>NameError<\/code><\/td><\/tr>\n<tr><td><code>find<\/code> دون فحص <code>-1<\/code><\/td><td>لا رسالة خطأ، بل ناتج خاطئ<\/td><\/tr>\n<tr><td><code>find<\/code> داخل حلقة تعيد البحث<\/td><td>قد تصبح الحلقة لا نهائية<\/td><\/tr>\n<tr><td><code>\"w\"<\/code> بدل <code>\"a\"<\/code><\/td><td>يضيع محتوى الملف<\/td><\/tr>\n<\/table><\/div>\n<\/section>", "q": [["s = 'hello'\nprint(s[1:-1])", "ما خرج الكود؟", ["ell", "ello", "hell", "el"], "من الدليل 1 حتى ما قبل الأخير (-1 لا تدخل)."], ["print('abc'[::-1][0])", "ما خرج الكود؟", ["c", "a", "b", "cba"], "بعد العكس تصبح cba والدليل 0 هو c."], ["print('banana'.replace('an', 'x'))", "ما خرج الكود؟", ["bxxa", "bxna", "bxnxa", "banana"], "تُستبدل an مرتين: b ثم x ثم x ثم a."], ["print('a' + 'b' * 2 + 'c')", "ما خرج الكود؟", ["abbc", "ababc", "abc", "aabbc"], "* قبل +: b * 2 = bb."], ["print(len('hello world'.split()))", "ما خرج الكود؟", ["2", "1", "11", "10"], "split بلا وسيط تقطّع عند الفراغات: كلمتان."], ["print('hello'.find('l') + 'hello'.rindex('l'))", "ما خرج الكود؟", ["5", "2", "3", "4"], "أول l في الدليل 2 وآخر l في الدليل 3: 2 + 3 = 5."], ["print('12 3'.isdigit())", "ما خرج الكود؟", ["False", "True", "خطأ (Error)", "None"], "الفراغ ليس رقماً، فلا تكون كل المحارف أرقاماً."], ["print(ord('a') - ord('A'))", "ما خرج الكود؟", ["32", "1", "26", "65"], "ord(a) = 97 وord(A) = 65."], ["print('%05.1f' % 3.14159)", "ما خرج الكود؟", ["003.1", "3.1", "00003", "03.14"], "العرض 5 مع رقم عشري واحد وملء أصفار: 003.1."], ["name = 'Ali'\nprint(f'{name}!' * 2)", "ما خرج الكود؟", ["Ali!Ali!", "Ali!!", "Ali! Ali!", "خطأ (Error)"], "تُبنى السلسلة Ali! أولاً ثم تُكرَّر مرتين."], ["print('{0}{1}{0}'.format('ab', 'c'))", "ما خرج الكود؟", ["abcab", "abc", "cabc", "abab"], "{0} تعود إلى ab و{1} إلى c."], ["print('' in 'abc')", "ما خرج الكود؟", ["True", "False", "خطأ (Error)", "None"], "السلسلة الفارغة جزء من أي سلسلة."], ["s = 'a-b-c'\nprint(s.split('-')[-1] + s.split('-')[0])", "ما خرج الكود؟", ["ca", "ac", "cb", "abc"], "القائمة [a, b, c]: آخر عنصر c وأول عنصر a."], ["f = open('x.txt', 'w')\nf.write('a\\nb\\nc')\nf.close()\nf = open('x.txt')\nf.readline()\nprint(len(f.read()))", "ما خرج الكود؟", ["3", "5", "1", "2"], "readline قرأت a وسطرها الجديد، فيبقى b ثم سطر جديد ثم c: 3 محارف."], ["f = open('x.txt', 'w')\nf.write('abc')\nf.close()\nf = open('x.txt', 'w')\nf.close()\nprint(len(open('x.txt').read()))", "ما خرج الكود؟", ["0", "3", "1", "خطأ (Error)"], "فتح الملف بالنمط w يمسح محتواه حتى لو لم نكتب شيئاً."], ["s = \"hello\"\ns.upper()\nt = s.replace(\"h\", \"J\")\nprint(s, t)", "ما خرج الكود؟", ["hello Jello", "HELLO JELLO", "HELLO Jello", "Jello Jello"], "التوابع لا تغيّر السلسلة الأصلية، ونتيجة upper ضاعت لأنها لم تُسند."], ["s = \"hello\"\ns[0] = \"J\"\nprint(s)", "ماذا يحدث عند تشغيل الكود؟", ["TypeError", "Jello", "hello", "IndexError"], "السلاسل غير قابلة للتعديل. الصحيح: s = \"J\" + s[1:]"], ["s = \"pYTHON is FUN\"\nprint(s.capitalize())\nprint(s.title()[-3:])", "ما خرج الكود؟", ["Python is fun ثم Fun", "PYTHON is FUN ثم FUN", "Python Is Fun ثم Fun", "Python is FUN ثم FUN"], "capitalize تصغّر ما بعد الحرف الأول، و title تجعل كل كلمة بحرف أول كبير وبقيتها صغيرة."], ["# المطلوب: طباعة ما قبل @ إن وُجدت\ns = \"user.com\"\ni = s.find(\"@\")\nprint(s[:i])", "ما خرج الكود؟", ["user.co", "user.com", "ValueError", "سطر فارغ"], "find أعادت -1، فصارت s[:-1] وحذفت الحرف الأخير. افحص: if i != -1"], ["s = \"abc\"\nprint(s.find(\"z\"))\nprint(s.index(\"z\"))", "ماذا يحدث عند تشغيل الكود؟", ["يطبع -1 ثم ValueError", "يطبع -1 مرتين", "ValueError دون طباعة", "يطبع -1 ثم IndexError"], "find تعيد -1، أما index فتثير ValueError."], ["s = \"a  b\"\nprint(len(s.split()), len(s.split(\" \")))", "ما خرج الكود؟", ["2 3", "2 2", "3 3", "3 2"], "بين الحرفين فراغان: split() تتجاهل تكرارهما، و split(\" \") تنتج سلسلة فارغة بينهما."], ["k = \"4\"\nprint(k * 3, int(k) * 3)", "ما خرج الكود؟", ["444 12", "12 12", "444 444", "TypeError"], "ضرب النص يكرره، وضرب العدد يحسب."], ["age = 20\nprint(\"Age: \" + age)", "ماذا يحدث عند تشغيل الكود؟", ["TypeError", "Age: 20", "Age: age", "SyntaxError"], "لا يُدمج نص مع عدد. الصحيح: str(age)"], ["f = open(\"y.txt\", \"w\")\nf.write(\"ab\")\nf.write(\"cd\\n\")\nf.close()\nf = open(\"y.txt\", \"a\")\nf.write(\"ef\")\nf.close()\nprint(len(open(\"y.txt\").readlines()))", "ما خرج الكود؟", ["2", "3", "1", "4"], "write لا تضيف سطراً جديداً: السطران abcd و ef."], ["name = \"Sara\"\nPrint(f\"Hi {name}\")", "ماذا يحدث عند تشغيل الكود؟", ["NameError", "SyntaxError", "Hi Sara", "Hi {name}"], "حرف P كبير: Print اسم غير معرّف."]]}, "l5": {"t": "المحاضرة 5: الجداول والقوائم", "d": "تتبّع الخرج، فخاخ التلاعب، واكتشاف الأخطاء المطبعية والمنطقية", "q": [["a = [10, 20, 30]\nb = a\nc = a[:]\nb[0] = 99\nprint(a[0], c[0], a is b, a == c)", "ما خرج الكود؟", ["99 10 True False", "10 10 False True", "99 99 True True", "99 10 False False"], "b = a اسم ثانٍ لنفس القائمة، و c = a[:] نسخة مستقلة بقيت فيها 10."], ["a = [2, 6, 8]\nb = [2, 6, 8]\nc = b[:]\nprint(a == b, c is b, a is b)", "ما خرج الكود؟", ["True False False", "True True False", "False False False", "True False True"], "== تقارن القيم، و is تقارن موقع الذاكرة، وكل قائمة هنا في موقع مستقل."], ["a = [1, 2]\nb = a\na = a + [3]\nprint(b, a)", "ما خرج الكود؟", ["[1, 2] [1, 2, 3]", "[1, 2, 3] [1, 2, 3]", "[1, 2] [1, 2, [3]]", "[1, 2, 3] [1, 2]"], "a + [3] تنشئ قائمة جديدة وتربطها بالاسم a، فيبقى b على القديمة."], ["a = [1, 2]\nb = a\na += [3]\nprint(b, a)", "ما خرج الكود؟", ["[1, 2, 3] [1, 2, 3]", "[1, 2] [1, 2, 3]", "[1, 2, 3] [1, 2]", "[1, 2] [1, 2]"], "بخلاف a = a + [3]، العامل += يعدّل القائمة نفسها فيتأثر b."], ["x = [1, 2]\ny = x.append(3)\nz = x.sort(reverse=True)\nprint(y, z, x)", "ما خرج الكود؟", ["None None [3, 2, 1]", "[1, 2, 3] [3, 2, 1] [3, 2, 1]", "3 [3, 2, 1] [3, 2, 1]", "None [3, 2, 1] [3, 2, 1]"], "append و sort تعدّلان القائمة في مكانها وتعيدان None."], ["L = [3, 1, 2]\nM = sorted(L)\nL.reverse()\nprint(L, M)", "ما خرج الكود؟", ["[2, 1, 3] [1, 2, 3]", "[3, 2, 1] [1, 2, 3]", "[2, 1, 3] [3, 1, 2]", "[1, 2, 3] [2, 1, 3]"], "reverse تعكس الترتيب الحالي ولا تفرز. و sorted أنشأت قائمة جديدة قبل العكس."], ["numbers = [9, 20, 3, 7]\nnumbers.reverse()\nnumbers.sort(reverse=True)\nn1 = numbers.copy()\nn1.append(30)\nprint(numbers, n1)", "ما خرج الكود؟", ["[20, 9, 7, 3] [20, 9, 7, 3, 30]", "[20, 9, 7, 3, 30] [20, 9, 7, 3, 30]", "[7, 3, 20, 9] [7, 3, 20, 9, 30]", "[3, 7, 9, 20] [3, 7, 9, 20, 30]"], "الفرز التنازلي يلغي أثر reverse، و copy نسخة مستقلة."], ["colors = [\"red\", \"green\"]\ncolors.append([\"blue\", \"yellow\"])\ncolors.extend([\"pink\"])\ncolors.insert(1, \"gray\")\nprint(len(colors), colors.pop(2))", "ما خرج الكود؟", ["5 green", "6 green", "5 gray", "4 green"], "الوسائط تُحسب من اليسار: الطول 5 قبل الحذف، ثم pop(2) تعيد green."], ["L = [1, 2]\nL.extend(\"ab\")\nL.append(\"cd\")\nprint(L)", "ما خرج الكود؟", ["[1, 2, 'a', 'b', 'cd']", "[1, 2, 'ab', 'cd']", "[1, 2, 'a', 'b', 'c', 'd']", "[1, 2, 'ab', 'c', 'd']"], "extend تفكك النص إلى حروف، و append تضيفه عنصراً واحداً."], ["L = [1, 2, 3, 4, 5]\nprint(L.pop(1), L)", "ما خرج الكود؟", ["2 [1, 3, 4, 5]", "1 [2, 3, 4, 5]", "2 [1, 2, 3, 4, 5]", "2 [1, 3, 4]"], "pop(1) تحذف عنصر الدليل 1 وتعيده."], ["L = [5, 2, 5, 2]\nL.remove(2)\nprint(L, L.index(2), L.count(5))", "ما خرج الكود؟", ["[5, 5, 2] 2 2", "[5, 5] 1 2", "[5, 2, 5] 1 2", "[5, 5, 2] 3 2"], "remove تحذف أول ظهور فقط، فيصير الـ2 الباقي في الدليل 2."], ["players = [\"Bilel\", \"Karim\", \"Wafa\", \"Omar\"]\nplayers.remove(\"Karim\")\nplayers[1] = \"Ahmed\"\nprint(players.index(\"Omar\"))", "ما خرج الكود؟", ["2", "3", "1", "ValueError"], "بعد الحذف تتزحزح الأدلة: [Bilel, Ahmed, Omar]."], ["nums = [10, 20, 30, 40]\ndel nums[1:3]\nprint(len(nums), nums[1])", "ما خرج الكود؟", ["2 40", "2 30", "3 40", "1 40"], "del تحذف الدليلين 1 و2 فتبقى [10, 40]."], ["L = [1, 2, 2, 3]\nfor x in L:\n    if x == 2:\n        L.remove(x)\nprint(L)", "ما خرج الكود؟", ["[1, 2, 3]", "[1, 3]", "[1, 2, 2, 3]", "خطأ (Error)"], "الحذف أثناء المرور يزحزح العناصر فتتخطى الحلقة الـ2 الثانية."], ["lst = list(range(1, 20))\nprint(lst[-1], len(lst))", "ما خرج الكود؟", ["19 19", "20 20", "20 19", "19 20"], "نهاية range مستثناة: الأعداد من 1 إلى 19."], ["seq = list(range(0, 11))\nprint(seq[:-5][-1])", "ما خرج الكود؟", ["5", "6", "4", "10"], "seq[:-5] هي الأعداد من 0 إلى 5."], ["seq = list(range(0, 11))\nprint(seq[8:2:-2])", "ما خرج الكود؟", ["[8, 6, 4]", "[8, 6, 4, 2]", "[]", "[2, 4, 6]"], "خطوة سالبة: من 8 نزولاً، والنهاية 2 مستثناة."], ["seq = [0, 1, 2, 3]\nprint(seq[2:10], seq[3:1])", "ما خرج الكود؟", ["[2, 3] []", "[2, 3] [3, 2]", "IndexError", "[2, 3] [1, 2]"], "التقطيع لا يثير IndexError، والخطوة الموجبة مع بداية أكبر من النهاية تعطي قائمة فارغة."], ["names = [\"Ahmed\", \"Nour\", \"Zied\", \"Sami\", \"Imen\"]\nprint(names[1::3], len([\"Python\"]), len(list(\"Python\")))", "ما خرج الكود؟", ["['Nour', 'Imen'] 1 6", "['Nour', 'Sami'] 1 6", "['Nour', 'Imen'] 6 6", "['Ahmed', 'Sami'] 1 1"], "الدليلان 1 و4. و [\"Python\"] عنصر واحد بينما list تفكك الحروف."], ["M = [[0] * 3] * 3\nM[0][1] = 7\nprint(M[2][1])", "ما خرج الكود؟", ["7", "0", "1", "خطأ (Error)"], "الضرب * يكرر مرجع الصف نفسه، فكل الصفوف قائمة واحدة."], ["M = [[0] * 3 for i in range(3)]\nM[0][1] = 7\nprint(M[2][1])", "ما خرج الكود؟", ["0", "7", "1", "خطأ (Error)"], "التوليد المختصر ينشئ صفاً جديداً في كل دورة، فالصفوف مستقلة."], ["A = [[1, 2], [3, 4]]\nB = A[:]\nB[0][0] = 9\nB[1] = [0, 0]\nprint(A)", "ما خرج الكود؟", ["[[9, 2], [3, 4]]", "[[1, 2], [3, 4]]", "[[9, 2], [0, 0]]", "[[1, 2], [0, 0]]"], "النسخ سطحي: الصفوف الداخلية مشتركة، أما استبدال صف كامل فيخص B وحدها."], ["T = [[\"[{0},{1}]\".format(i, j) for i in range(3)] for j in range(2)]\nprint(T[1][2])", "ما خرج الكود؟", ["[2,1]", "[1,2]", "[2,0]", "IndexError"], "j الخارجية للأسطر، و i الداخلية للأعمدة وتُطبع أولاً."], ["n = 5\nT = [[0 for i in range(n)] for j in range(n)]\nfor i in range(n):\n    T[i][0] = 1\nfor i in range(1, n):\n    for j in range(1, n):\n        T[i][j] = T[i-1][j-1] + T[i-1][j]\nprint(T[4][2])", "ما خرج الكود؟", ["6", "4", "10", "3"], "مثلث باسكال: السطر 4 هو 1 4 6 4 1."], ["B = [[1, 2, 3], [1, 4, 9]]\nX = [1, 2, 3]\nY = [0] * 2\nfor i in range(2):\n    for j in range(3):\n        Y[i] = B[i][j] * X[j]\nprint(Y)", "ما خرج الكود؟", ["[9, 27]", "[14, 36]", "[1, 1]", "[6, 14]"], "فخ منطقي: = بدل += فيبقى آخر ناتج ضرب فقط."], ["student = [\"Mohamed\", [75, 82.5, 90]]\nprint(len(student), student[1][-1], student[0][-1])", "ما خرج الكود؟", ["2 90 d", "4 90 d", "2 82.5 d", "2 90 Mohamed"], "عنصران خارجيان، و student[0][-1] آخر حرف من الاسم."], ["from array import array\narr = array(\"i\", [5, 2, 8])\nres = sorted(arr, reverse=True)\nprint(res, type(res))", "ما خرج الكود؟", ["[8, 5, 2] <class 'list'>", "array('i', [8, 5, 2]) <class 'array.array'>", "[2, 5, 8] <class 'list'>", "خطأ (Error)"], "sorted تعيد list دائماً."], ["from array import array\nscores = array(\"i\", [60, 84, 45, 100])\nscores.pop(2)\nprint(scores[:3])", "ما خرج الكود؟", ["array('i', [60, 84, 100])", "[60, 84, 100]", "array('i', [60, 84, 45])", "array('i', [60, 45, 100])"], "بعد حذف 45 يتقدم 100، وتقطيع array يبقى array."], ["from array import array\na = array(\"i\", [10, 20, 30])\na.append(\"40\")", "ماذا يحدث عند تشغيل الكود؟", ["TypeError", "تُضاف 40 كعدد صحيح", "تُضاف \"40\" كنص", "ValueError"], "array من النمط i لا تقبل إلا الأعداد الصحيحة، فالنص (وكذلك 3.5) يثير TypeError."], ["from array import array\na = array(\"i\", [3, 1, 2])\na.sort()\nprint(a)", "ماذا يحدث عند تشغيل الكود؟", ["AttributeError", "array('i', [1, 2, 3])", "None", "TypeError"], "array ليس فيها sort. استخدم sorted(a)."], ["L = [1, 2, 3]\nfor x in L\n    print(x)", "أين الخطأ؟", ["السطر 2: نقص النقطتين :", "السطر 1: يجب استعمال ()", "السطر 3: المسافة البادئة زائدة", "لا خطأ ويطبع 1 2 3"], "تعليمة for تنتهي بنقطتين، وإلا ظهر SyntaxError."], ["L = [4, 5, 6]\nL.Append(7)\nprint(L)", "ماذا يحدث عند تشغيل الكود؟", ["AttributeError", "SyntaxError", "[4, 5, 6, 7]", "NameError"], "بايثون حساسة لحالة الأحرف: التابع اسمه append."], ["names = [\"Ali\", \"Sara\"]\nprint(Names[0])", "ماذا يحدث عند تشغيل الكود؟", ["NameError", "IndexError", "Ali", "SyntaxError"], "Names بحرف كبير اسم غير معرّف."], ["from array import array\na = array(i, [1, 2])\nprint(a)", "ماذا يحدث عند تشغيل الكود؟", ["NameError", "TypeError", "array('i', [1, 2])", "SyntaxError"], "رمز النوع نص ويجب كتابته 'i'. بدون التنصيص يُعد متغيراً غير معرّف."], ["L = [1, 2, 3]\nfor i in range(len(L) + 1):\n    print(L[i], end=\" \")", "ماذا يحدث عند تشغيل الكود؟", ["يطبع 1 2 3 ثم IndexError", "IndexError دون طباعة شيء", "يطبع 1 2 3 فقط", "يطبع 2 3 ثم IndexError"], "آخر دليل صالح len(L)-1. ما طُبع قبل الخطأ يبقى ظاهراً."], ["# المطلوب: طباعة أكبر عنصر\nL = [-5, -2, -9]\nm = 0\nfor x in L:\n    if x > m:\n        m = x\nprint(m)", "ما التصحيح الذي يعمل مع أي قائمة غير فارغة؟", ["m = L[0]", "m = -1", "if x >= m:", "if x < m:"], "البدء بـ 0 خطأ لأن كل العناصر سالبة، فيطبع 0. ابدأ بأول عنصر."], ["# المطلوب: فرز تصاعدي\nL = [3, 1, 2]\nfor i in range(len(L)):\n    for j in range(i, len(L)):\n        if L[i] > L[j]:\n            L[i] = L[j]\n            L[j] = L[i]\nprint(L)", "ما خرج الكود؟", ["[1, 1, 2]", "[1, 2, 3]", "[3, 2, 1]", "[1, 1, 1]"], "التبديل خاطئ فتضيع قيمة. الصحيح: L[i], L[j] = L[j], L[i]."], ["# المطلوب: الأعداد الزوجية من 0 إلى 10\nN = 10\nA = [i for i in range(0, N, 2)]\nprint(A)", "ما التصحيح؟", ["range(0, N+1, 2)", "range(1, N, 2)", "range(0, N, 1)", "range(2, N+2, 3)"], "النهاية مستثناة فتضيع 10."], ["NC = 4\nC = [0] * NC\nfor e in [1, 4, 2]:\n    C[e] += 1\nprint(C)", "ماذا يحدث عند تشغيل الكود؟", ["IndexError", "[1, 1, 0, 1]", "[0, 1, 1, 0, 1]", "[0, 1, 1, 1]"], "الأدلة من 0 إلى 3، فالمرشح 4 خارج النطاق. الصحيح: [0] * (NC + 1)."], ["xam = 90\npract = 35\nScore = xam * 0.70 + pract * 0.30\nSuccess = xam >= 40 or pract >= 40 and Score >= 60\nprint(\"Success\" if Success else \"Fail\")", "ما خرج الكود؟", ["Success", "Fail", "True", "SyntaxError"], "فخ منطقي: and أعلى أولوية من or، فيكفي xam >= 40. المطلوب and بين الشروط الثلاثة."]], "guide": "<section id=\"v-ref\">\n<h2>النسخ والمقارنة<\/h2>\n<pre><code>A = [1, 2]\nB = A            # اسم ثانٍ لنفس القائمة\nC = A[:]         # نسخة مستقلة، مثل A.copy()\nB.append(3)\nprint(A, C)                # [1, 2, 3] [1, 2]\nprint(A is B, A is C)      # True False\nD = [1, 2]\nprint(C == D, C is D)      # True False<\/code><\/pre>\n<ul>\n<li><code>A += [x]<\/code> تعدّل القائمة نفسها، و<code>A = A + [x]<\/code> تنشئ قائمة جديدة.<\/li>\n<li><code>A[:]<\/code> و<code>copy()<\/code> نسخ سطحي: القوائم الداخلية تبقى مشتركة.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"v-met\">\n<h2>التوابع: ماذا تغيّر وماذا تعيد<\/h2>\n<div class=\"tw\"><table>\n<tr><th>التعبير<\/th><th>الأثر<\/th><th>القيمة المعادة<\/th><\/tr>\n<tr><td><code>append(x)<\/code><\/td><td>عنصر واحد في النهاية<\/td><td>None<\/td><\/tr>\n<tr><td><code>extend(s)<\/code><\/td><td>يضيف عناصر s واحداً واحداً<\/td><td>None<\/td><\/tr>\n<tr><td><code>insert(i, x)<\/code><\/td><td>قبل الدليل i<\/td><td>None<\/td><\/tr>\n<tr><td><code>pop(i)<\/code> / <code>pop()<\/code><\/td><td>حذف بالدليل / الأخير<\/td><td>العنصر المحذوف<\/td><\/tr>\n<tr><td><code>remove(v)<\/code><\/td><td>أول ظهور للقيمة، وإلا <code>ValueError<\/code><\/td><td>None<\/td><\/tr>\n<tr><td><code>del L[a:b]<\/code><\/td><td>حذف من a إلى b-1<\/td><td>تعليمة<\/td><\/tr>\n<tr><td><code>clear()<\/code><\/td><td>تفريغ القائمة<\/td><td>None<\/td><\/tr>\n<tr><td><code>index(v)<\/code><\/td><td>لا تغيير، وإلا <code>ValueError<\/code><\/td><td>أول دليل<\/td><\/tr>\n<tr><td><code>count(v)<\/code><\/td><td>لا تغيير<\/td><td>عدد المرات<\/td><\/tr>\n<tr><td><code>sort()<\/code> / <code>reverse()<\/code><\/td><td>تعديل في المكان<\/td><td>None<\/td><\/tr>\n<tr><td><code>sorted(L)<\/code><\/td><td>لا تغيير<\/td><td>list جديدة<\/td><\/tr>\n<\/table><\/div>\n<p>العوامل: <code>+<\/code> دمج، <code>*<\/code> تكرار، <code>in<\/code> و<code>not in<\/code> عضوية. والتوابع <code>len<\/code> و<code>min<\/code> و<code>max<\/code> لا تغيّر القائمة.<\/p>\n<\/section>\n\n<section id=\"v-slice\">\n<h2>الأدلة و range والتقطيع<\/h2>\n<pre><code>seq = list(range(0, 11))     # من 0 إلى 10 (النهاية مستثناة)\nprint(seq[:4])               # [0, 1, 2, 3]\nprint(seq[5:])               # [5, 6, 7, 8, 9, 10]\nprint(seq[0:10:2])           # [0, 2, 4, 6, 8]\nprint(seq[:-5])              # [0, 1, 2, 3, 4, 5]\nprint(seq[-5:])              # [6, 7, 8, 9, 10]\nprint(seq[8:2:-2])           # [8, 6, 4]\nprint(seq[3:1], seq[9:99])   # [] [9, 10]\nprint(list(\"ab\"), [\"ab\"])    # ['a', 'b'] ['ab']<\/code><\/pre>\n<p><code>L[len(L)]<\/code> يثير <code>IndexError<\/code>، أما التقطيع خارج النطاق فلا يثير خطأ.<\/p>\n<\/section>\n\n<section id=\"v-2d\">\n<h2>ثنائية البعد (سطر ثم عمود)<\/h2>\n<pre><code>X = [[0] * 2] * 2\nX[0][0] = 5\nprint(X)          # [[5, 0], [5, 0]]\nY = [[0] * 2 for i in range(2)]\nY[0][0] = 5\nprint(Y)          # [[5, 0], [0, 0]]\nZ = [[(i, j) for i in range(3)] for j in range(2)]\nprint(Z[1][2])    # (2, 1)<\/code><\/pre>\n<h3>مثلث باسكال<\/h3>\n<pre><code>n = 5\nT = [[0 for i in range(n)] for j in range(n)]\nfor i in range(n): T[i][0] = 1\nfor i in range(1, n):\n    for j in range(1, n):\n        T[i][j] = T[i-1][j-1] + T[i-1][j]\nprint(T[4])       # [1, 4, 6, 4, 1]<\/code><\/pre>\n<h3>مصفوفة في شعاع<\/h3>\n<pre><code>B = [[1,2,3], [1,4,9]]\nX = [1,2,3]\nn = len(B); m = len(X); Y = [0] * n\nfor i in range(n):\n    for j in range(m):\n        Y[i] += B[i][j] * X[j]\nprint(Y)          # [14, 36]<\/code><\/pre>\n<\/section>\n\n<section id=\"v-code\">\n<h2>كودا الفرز والتصويت<\/h2>\n<pre><code>L = [3, 1, 2]\nfor i in range(0, len(L)):\n    for j in range(i, len(L)):\n        if L[i] > L[j]:\n            t = L[i]; L[i] = L[j]; L[j] = t\nprint(L)          # [1, 2, 3]<\/code><\/pre>\n<pre><code>NC = 4\nC = [0] * (NC + 1)       # الخانة 0 غير مستعملة\nfor e in [2, 4, 2, 9]:\n    if 1 &lt;= e &lt;= NC: C[e] += 1\nprint(C)          # [0, 0, 2, 0, 1]<\/code><\/pre>\n<p>شرط النجاح في مثال الطلاب: <code>xam &gt;= 40 and pract &gt;= 40 and Score &gt;= 60<\/code> حيث <code>Score = xam*0.70 + pract*0.30<\/code>.<\/p>\n<\/section>\n\n<section id=\"v-arr\">\n<h2>مكتبة array<\/h2>\n<pre><code>from array import array\na = array(\"i\", [5, 2, 8])\nprint(a)               # array('i', [5, 2, 8])\nprint(a[:2])           # array('i', [5, 2])\nprint(sorted(a))       # [2, 5, 8]\na.append(1); a.pop(0)\nprint(max(a), len(a))  # 8 3<\/code><\/pre>\n<ul>\n<li>كل العناصر من نوع واحد: <code>\"i\"<\/code> صحيح، <code>\"f\"<\/code> و<code>\"d\"<\/code> عشري. إضافة نوع غير مناسب إلى <code>\"i\"<\/code> تثير <code>TypeError<\/code>.<\/li>\n<li>لا يوجد <code>a.sort()<\/code>. للإبقاء على النوع: <code>array(\"i\", sorted(a))<\/code>.<\/li>\n<\/ul>\n<\/section>\n\n<section id=\"v-err\">\n<h2>قائمة فحص الأخطاء<\/h2>\n<div class=\"tw\"><table>\n<tr><th>افحص<\/th><th>إن أخطأت<\/th><\/tr>\n<tr><td>النقطتان <code>:<\/code> والأقواس والتنصيص<\/td><td><code>SyntaxError<\/code> ولا يُنفَّذ أي سطر<\/td><\/tr>\n<tr><td>حالة الأحرف في أسماء المتغيرات<\/td><td><code>NameError<\/code><\/td><\/tr>\n<tr><td>اسم التابع<\/td><td><code>AttributeError<\/code><\/td><\/tr>\n<tr><td>حدود الأدلة<\/td><td><code>IndexError<\/code><\/td><\/tr>\n<tr><td>نوع القيمة<\/td><td><code>TypeError<\/code><\/td><\/tr>\n<tr><td><code>=<\/code> مقابل <code>+=<\/code>، القيمة الابتدائية، نهاية <code>range<\/code>، <code>and<\/code> مقابل <code>or<\/code><\/td><td>لا رسالة خطأ، بل ناتج خاطئ<\/td><\/tr>\n<\/table><\/div>\n<\/section>"}};
+const META={l12:{num:'L 1-2',sub:'Basics · Operators · Loops · Bitwise'},l34:{num:'L 3-4',sub:'Strings · Formatting · Files'},l5:{num:'L 5',sub:'Arrays · Lists · array module'}};
+const KW=new Set('and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+const CONST=new Set(['True','False','None']);
+const BI=new Set('print input int float str bool len range type abs round pow min max sum bin oct hex eval list tuple dict set open sorted complex'.split(' '));
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function hl(code){
+  const re=/(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\\n])*"|f?'(?:\\.|[^'\\\n])*')|\b(\d+\.?\d*j?)\b|\b([A-Za-z_]\w*)\b/gm;
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));last=re.lastIndex;
+    if(m[1]!==undefined)out+='<span class="c">'+esc(m[1])+'</span>';
+    else if(m[2]!==undefined)out+='<span class="s">'+esc(m[2])+'</span>';
+    else if(m[3]!==undefined)out+='<span class="n">'+esc(m[3])+'</span>';
+    else{
+      const w=m[4],ls=code.lastIndexOf('\n',m.index-1)+1,atStart=code.slice(ls,m.index).trim()==='';
+      let c='';
+      if(KW.has(w)||((w==='match'||w==='case')&&atStart&&/^\s+\S/.test(code.slice(re.lastIndex,re.lastIndex+40))&&!/^\s*[=(.,)]/.test(code.slice(re.lastIndex,re.lastIndex+3))))c='k';
+      else if(CONST.has(w))c='n';
+      else if(BI.has(w))c='b';
+      else if(code[re.lastIndex]==='(')c='f';
+      out+=c?'<span class="'+c+'">'+esc(w)+'</span>':esc(w);
+    }
+  }
+  return out+esc(code.slice(last));
+}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function setNavH(){const n=document.querySelector('nav');if(n)document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px')}
+function buildTools(){
+  const root=document.documentElement,fab=el('div','fab');
+  const th=el('button','','☀'),up=el('button','','↑'),big=el('button','sm','A+'),sm=el('button','sm','A−');
+  th.title='تبديل الوضع الليلي/الفاتح';up.title='إلى الأعلى';big.title='تكبير الخط';sm.title='تصغير الخط';
+  const sync=()=>{th.textContent=root.getAttribute('data-theme')==='light'?'☾':'☀'};
+  th.onclick=()=>{const t=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',t);store('pz-theme',t);sync()};
+  const step=d=>{const cur=parseInt(getComputedStyle(root).getPropertyValue('--fs'))||17,n=Math.min(22,Math.max(14,cur+d));root.style.setProperty('--fs',n+'px');store('pz-fs',n)};
+  big.onclick=()=>step(1);sm.onclick=()=>step(-1);
+  up.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  fab.append(big,sm,th,up);document.body.append(fab);sync();
+}
+const letters=['أ','ب','ج','د'];
+function ot(o){const s=el('span','opt-text',o);s.dir='auto';return s}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const app=document.getElementById('app'),tabs=document.getElementById('tabs'),panes={},tabBtns={};
+function show(k){Object.keys(panes).forEach(x=>{panes[x].style.display=x===k?'':'none';tabBtns[x].classList.toggle('active',x===k)});window.scrollTo(0,0)}
+function note(txt){const nb=el('div','note-box note-cyan');nb.append(el('span','icon','⏳'),el('span','',txt));return nb}
+function build(k){
+  const ex=EX[k],pane=el('section');panes[k]=pane;app.append(pane);
+  const tb=el('button','tab'+(k==='l12'?' active':''),ex.t.split(':')[0]);tb.onclick=()=>show(k);tabs.append(tb);tabBtns[k]=tb;
+  const div=el('div','sec-divider'),t=el('div');
+  t.append(el('div','sec-title',ex.t),el('div','sec-subtitle',META[k].sub+(ex.q.length?' · '+ex.q.length+' Q':'')));
+  div.append(el('span','sec-num',META[k].num),el('div','sec-line'),t);pane.append(div);
+  const modes=el('div','modes'),gb=el('button','mode-btn','📖 الدليل'+(ex.guide?'':' (قريباً)')),qb=el('button','mode-btn','🧩 الأسئلة'+(ex.q.length?'':' (قريباً)'));
+  modes.append(gb,qb);pane.append(modes);
+  const gd=el('div','guide'),qd=el('div');pane.append(gd,qd);
+  function mode(m){gd.style.display=m==='g'?'':'none';qd.style.display=m==='q'?'':'none';gb.classList.toggle('active',m==='g');qb.classList.toggle('active',m==='q');if(m==='q'||m==='g')window.scrollTo(0,0)}
+  gb.onclick=()=>mode('g');qb.onclick=()=>mode('q');
+  if(ex.guide){gd.innerHTML=ex.guide;const toc=el('div','toc');
+    gd.querySelectorAll('pre code').forEach(c=>{c.innerHTML=hl(c.textContent)});gd.querySelectorAll('code').forEach(c=>{if(!c.closest('pre')&&c.textContent.length>24)c.classList.add('lg')});
+    const secs=[],chips=[];
+    gd.querySelectorAll('section').forEach(s=>{const h=s.querySelector('h2');if(!h)return;const hc=h.cloneNode(true);hc.querySelectorAll('.pg').forEach(x=>x.remove());const c=el('button','chip',hc.textContent.trim());c.onclick=()=>s.scrollIntoView({behavior:'smooth'});toc.append(c);secs.push(s);chips.push(c)});
+    gd.prepend(toc);
+    if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=secs.indexOf(e.target);chips.forEach(c=>c.classList.remove('on'));chips[i].classList.add('on');const l=chips[i].offsetLeft,w=chips[i].offsetWidth;toc.scrollTo({left:l-(toc.clientWidth-w)/2,behavior:'smooth'})})},{rootMargin:'-25% 0px -65% 0px'});secs.forEach(s=>io.observe(s))}}
+  else gd.append(note('سيتم إضافة دليل هذه المحاضرة (الشرح والأمثلة) لاحقاً بنفس الأسلوب.'));
+  if(!ex.q.length){qd.append(note('سيتم إضافة أسئلة الأكواد لهذه المحاضرة لاحقاً (15 لغزاً بخرج واحد لكل كود).'))}
+  else{
+    const nb=el('div','note-box note-orange');nb.append(el('span','icon','🧩'),el('span','','كل سؤال لغز: كود يبدو بسيطاً وفيه فخ. له خرج واحد أو خطأ واحد. حلّ على الورق أولاً ثم اختر. التصحيح فوري مع شرح.'));qd.append(nb);
+    const box=el('div','quiz-box');qd.append(box);
+    const qh=el('div','quiz-header');const cnt=el('p','','الصحيح: 0 / '+ex.q.length);const pg=el('div','prog');const pi=el('i');pg.append(pi);
+    qh.append(el('h2','','اختبار: '+ex.t),el('p','',ex.d),cnt,pg);box.append(qh);
+    const list=el('div'),res=el('div','quiz-result');box.append(list,res);
+    let score,done;
+    function run(){score=0;done=0;list.textContent='';res.style.display='none';res.textContent='';cnt.textContent='الصحيح: 0 / '+ex.q.length;pi.style.width='0';
+      ex.q.forEach((d,i)=>{
+        const card=el('div','question-card'),hd=el('div','q-header');hd.append(el('span','q-num','Q'+(i+1)));
+        const qt=el('div','q-text',d[1]);const cw=el('div','code-wrap');const pre=el('pre');pre.innerHTML=hl(d[0]);cw.append(el('div','code-header','PYTHON'),pre);qt.append(cw);hd.append(qt);
+        const opts=el('div','options'),fb=el('div','feedback'),btns=[];
+        shuffle(d[2].map((o,j)=>[o,j===0])).forEach(([o,ok],j)=>{
+          const b=el('button','option-btn');b.append(el('span','opt-letter',letters[j]),ot(o));btns.push([b,ok]);
+          b.onclick=()=>{btns.forEach(([x,c])=>{x.disabled=true;if(c)x.classList.add('correct')});
+            if(ok){card.classList.add('answered-correct');fb.textContent='✅ إجابة صحيحة! '+d[3];fb.className='feedback show correct-fb';score++}
+            else{b.classList.add('wrong');card.classList.add('answered-wrong');fb.textContent='❌ إجابة خاطئة. '+d[3];fb.className='feedback show wrong-fb'}
+            done++;cnt.textContent='الصحيح: '+score+' / '+ex.q.length;pi.style.width=(done/ex.q.length*100)+'%';if(done===ex.q.length)finish()};
+          opts.append(b)});
+        card.append(hd,opts,fb);list.append(card)})}
+    function finish(){const n=ex.q.length,pct=Math.round(score/n*100);res.textContent='';
+      const sc=el('div','result-score',score+' / '+n);sc.style.color=pct>=80?'var(--green)':pct>=60?'var(--yellow)':'var(--red)';
+      const msg=el('div','result-msg',pct===100?'🏆 ممتاز! تقرأ الأكواد كالمفسّر':pct>=80?'🥇 جيد جداً! مراجعة بسيطة تكفي':pct>=60?'📚 جيد، راجع الألغاز التي أخطأت فيها':'⚠️ اكتب هذه الأكواد بيدك وشغّلها ثم أعد المحاولة');
+      const det=el('div','result-detail','أجبت بشكل صحيح على '+score+' من '+n+' ('+pct+'%)');
+      const r=el('button','retry-btn','🔄 إعادة المحاولة');r.onclick=()=>{run();box.scrollIntoView()};
+      const ks=Object.keys(EX),o=ks[(ks.indexOf(k)+1)%ks.length];const g=el('button','retry-btn','الانتقال إلى '+EX[o].t.split(':')[0]);g.onclick=()=>show(o);
+      res.append(sc,msg,det,r,g);res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'center'})}
+    run();
+  }
+  mode(ex.guide||!ex.q.length?'g':'q');
+}
+Object.keys(EX).forEach(build);show('l12');buildTools();setNavH();window.addEventListener('resize',setNavH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setNavH);
+</script>
+</body>
+</html>
