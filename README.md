@@ -6,11 +6,7 @@
 
 
 <hr>
-[Electronics](/Electronics_lecture.html) 
-<hr>
-
-<hr>
-[Programming](/Programming_MED.html) 
+[Programming](/PROG2_Question_Bank_100.html) 
 <hr>
 
 
