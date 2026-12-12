@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROG2 — Lecture Study Guide</title>
+<style>
+:root{--night:#0b1020;--dusk:#111a2c;--twilight:#202d45;--lav:#afa5d6;--moon:#e8e5f0;--sage:#78958d;--paper:#0d1423;--line:#39455e;--ink:#e8e5f0;--muted:#aeb4c8;--panel:#151f32;--panel2:#1c2940;--code:#090f1b;--rose:#bd8fa8;--pixel:"PixelMplus10","PixelMplus12","Perfect DOS VGA 437","Fixedsys","Lucida Console","Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(175,165,214,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(175,165,214,.025) 1px,transparent 1px);background-size:8px 8px;color:var(--ink);font:16px/1.85 var(--pixel);letter-spacing:.015em;text-rendering:optimizeSpeed;-webkit-font-smoothing:none}
+header{background:linear-gradient(135deg,var(--night),var(--dusk) 58%,var(--twilight));color:var(--moon);padding:38px 22px 32px;border-bottom:4px solid var(--lav);box-shadow:0 5px 0 #080d18}
+.hero{max-width:1120px;margin:auto}.eyebrow{color:#c9c1e6;letter-spacing:.16em;font-size:.78rem;font-weight:bold;text-transform:uppercase}h1{font-size:clamp(1.6rem,4.3vw,2.75rem);line-height:1.45;margin:10px 0;text-shadow:3px 3px 0 #090e1a}header p{max-width:800px;color:#d5d4e2;margin:10px 0 0}
+.toolbar{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{border:2px solid var(--line);border-radius:2px;padding:9px 13px;background:var(--panel2);color:var(--moon);font:inherit;font-size:.84rem;cursor:pointer;box-shadow:3px 3px 0 #070c16}button:hover{border-color:var(--lav);color:white;background:#283653}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #070c16}
+.layout{max-width:1120px;margin:auto;padding:10px 20px 65px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:12px;align-self:start;background:var(--panel);border:2px solid var(--line);padding:15px;max-height:calc(100vh - 24px);overflow:auto;box-shadow:4px 4px 0 #070c16}nav b{display:block;color:var(--lav);margin:0 0 8px;text-transform:uppercase;font-size:.85rem}nav a{display:block;text-decoration:none;color:#c0c5d6;padding:6px 7px;border-left:2px solid transparent;font-size:.78rem;line-height:1.65}nav a:hover{background:#222e45;color:var(--moon);border-left-color:var(--lav)}
+main{min-width:0}.card{background:var(--panel);border:2px solid var(--line);padding:21px;margin:0 0 18px;box-shadow:4px 4px 0 #070c16}
+h2{color:var(--moon);font-size:1.25rem;line-height:1.65;margin:0 0 10px;text-shadow:2px 2px 0 #080e19}h3{color:var(--lav);margin:22px 0 9px;font-size:1rem;line-height:1.7}p{margin:9px 0}.lead{font-size:1rem;color:#f0edf7}.tag{font-size:.72rem;color:var(--sage);letter-spacing:.12em;font-weight:bold;text-transform:uppercase;margin-bottom:7px}
+pre{background:var(--code);color:#e9e6f2;padding:15px;border:2px solid #303c56;overflow:auto;line-height:1.65;font-size:.83rem;box-shadow:inset 3px 3px 0 #050912;margin:13px 0}code{font-family:var(--pixel);font-size:.94em;color:#d8d0f2}.inline{background:#2b2941;color:#d8d0f2;padding:2px 5px;border:1px solid #51496d}
+.note,.warn,.trace{padding:12px 14px;margin:13px 0;background:var(--panel2);border:2px solid var(--line)}.note{border-left:5px solid var(--sage)}.warn{border-left:5px solid var(--rose)}.trace{border-style:dashed;border-color:#77709d}.note b,.warn b,.trace b{color:var(--lav)}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:.8rem}td,th{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#27344e;color:var(--lav)}td{background:#131d30;color:#d9d9e5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{background:var(--panel2);border:2px solid var(--line);padding:13px}.mini b{color:var(--lav)}
+details{border:2px solid var(--line);padding:11px 13px;margin:10px 0;background:var(--panel2)}summary{font-weight:bold;color:var(--lav);cursor:pointer}details[open]{border-color:#71698f}footer{text-align:center;color:var(--muted);padding:24px;font-size:.78rem}.small{font-size:.76rem;color:var(--muted)}.term-ar{font-family:var(--pixel);font-size:.78em;color:var(--sage);text-shadow:none;white-space:normal}
+::selection{background:#6f668e;color:white}a:focus,button:focus,summary:focus{outline:2px dashed var(--lav);outline-offset:3px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:relative;max-height:none}.grid{grid-template-columns:1fr}header{padding:30px 18px}.card{padding:16px}table{font-size:.74rem}td,th{padding:6px}}
+</style></head>
+<body>
+<header><div class="hero"><div class="eyebrow">PROG2 · STUDY GUIDE</div><h1>Collections, Functions & the Shape of Python</h1><p>A guided explanation of Lecture 6 (pages 1–45) and Lecture 7 (pages 1–18). Follow the examples, trace the state, and learn to predict what Python will do.</p></div></header>
+<div class="toolbar"><div><span class="small">PROG2 · LECTURE NOTES</span></div><div><button onclick="allDetails(true)">Expand explanations</button> <button onclick="allDetails(false)">Collapse explanations</button></div></div>
+<div class="layout"><nav><b>On this page</b>
+<a href="#start">How to study</a><a href="#l6">Lecture 6 overview</a><a href="#list">Lists</a><a href="#tuple">Tuples</a><a href="#set">Sets</a><a href="#dict">Dictionaries</a><a href="#compare">Comparison</a><a href="#freq">Word-frequency exercise</a><a href="#l7">Lecture 7 overview</a><a href="#func">Functions</a><a href="#params">Parameter passing</a><a href="#scope">Nested functions & scope</a><a href="#lambda">Lambda</a><a href="#fmr">filter, map, reduce</a><a href="#builtins">Built-ins</a><a href="#exam">Tracing exam code</a></nav>
+<main>
+<section class="card" id="start"><h2>Before we begin</h2><p class="lead">Do not read code as a picture. Read it as a sequence of events.</p><ol><li>What object exists right now: list, tuple, set, dictionary, or scalar?</li><li>Did this line mutate the object, or create/reassign another one?</li><li>What exact value is printed or returned at this point?</li></ol><div class="note"><b>A useful habit:</b> Write the variable's value after each line. Most output questions become much easier once the invisible steps are visible.</div></section>
+<section class="card" id="l6"><div class="tag">Lecture 6 · pages 1–45</div><h2>Collection types <span class="term-ar">(البنى التجميعية)</span>: choosing the right container</h2><p>All four structures hold data, but they make different promises:</p><ul><li><b>List:</b> ordered, editable, duplicates allowed.</li><li><b>Tuple:</b> ordered, not editable after creation, duplicates allowed.</li><li><b>Set:</b> unique elements, no positional indexing.</li><li><b>Dictionary:</b> key–value pairs; retrieve a value using its key.</li></ul></section>
+<section class="card" id="list"><div class="tag">Lecture 6 · pages 3–7, 31–35</div><h2>1. Lists <span class="term-ar">(القوائم)</span> — ordered and mutable</h2><p>A list is an ordered sequence. Indexing starts at zero. Negative indices count from the end. Lists are mutable and repeatable.</p><pre>names = ["Ahmad", "Nour", "Zied", "Sami"]
+print(names[0])    # Ahmad
+print(names[-1])   # Sami
+names[1] = "Imen"
+print(names)       # ['Ahmad', 'Imen', 'Zied', 'Sami']</pre><div class="trace"><b>Notice:</b> <code>names[1] = "Imen"</code> replaces an existing element. It does not insert a new one.</div>
+<h3>Indexing and slicing</h3><pre>letters = ["A", "B", "C", "D", "E"]
+letters[1]      # 'B'
+letters[1:4]    # ['B', 'C', 'D']
+letters[:3]     # ['A', 'B', 'C']
+letters[2:]     # ['C', 'D', 'E']
+letters[::2]    # ['A', 'C', 'E']
+letters[::-1]   # ['E', 'D', 'C', 'B', 'A']</pre><p>Pattern: <code>sequence[start : stop : step]</code>. Start is included; stop is excluded. Thus <code>[1:4]</code> selects indices 1, 2, and 3.</p><div class="warn"><b>Trap:</b> <code>names[7]</code> asks for index 7 and raises <code>IndexError</code> if absent. Use <code>names[-1]</code> for the last item.</div>
+<h3>Membership</h3><pre>students = ["Ahmad", "Ali", "Samer", "Rama"]
+"Rama" in students       # True
+"Ziad" not in students   # True</pre><p><code>in</code> tests whether a value exists; it does not return its index.</p>
+<h3>Methods: know what changes</h3><table><tr><th>Method</th><th>Action</th><th>Remember</th></tr><tr><td><code>append(x)</code></td><td>Add x at the end.</td><td>Adds one object.</td></tr><tr><td><code>insert(i,x)</code></td><td>Insert x at index i.</td><td>Items shift right.</td></tr><tr><td><code>extend(items)</code></td><td>Add each item from iterable.</td><td>Adds contents.</td></tr><tr><td><code>remove(x)</code></td><td>Remove first matching value.</td><td>Searches by value.</td></tr><tr><td><code>pop(i)</code></td><td>Remove and return item at i.</td><td>Without i, removes last.</td></tr><tr><td><code>clear()</code></td><td>Remove all items.</td><td>List remains, now empty.</td></tr><tr><td><code>index(x)</code></td><td>Return first index of x.</td><td>Error if absent.</td></tr><tr><td><code>count(x)</code></td><td>Count occurrences.</td><td>Returns a number.</td></tr><tr><td><code>sort()</code></td><td>Sort in place.</td><td>Does not return sorted copy.</td></tr><tr><td><code>reverse()</code></td><td>Reverse in place.</td><td>Not descending sort.</td></tr><tr><td><code>copy()</code></td><td>Create shallow copy.</td><td>New outer list.</td></tr></table>
+<h3>append versus extend</h3><pre>a = [1, 2]
+a.append([3, 4])
+# [1, 2, [3, 4]]
+
+b = [1, 2]
+b.extend([3, 4])
+# [1, 2, 3, 4]</pre><div class="note"><b>Picture it:</b> <code>append</code> puts the box on the shelf; <code>extend</code> takes the objects out of the box and puts them on the shelf.</div>
+<h3>Aliasing and copying</h3><pre>old = [23, 34, 36, 39]
+new = old
+new.insert(1, 100)
+print(old)  # [23, 100, 34, 36, 39]</pre><p><code>new = old</code> creates no new list. Both names refer to one object.</p><pre>old = [23, 34, 36, 39]
+new = old.copy()       # or list(old)
+new.insert(1, 100)
+print(old)  # [23, 34, 36, 39]
+print(new)  # [23, 100, 34, 36, 39]</pre></section>
+<section class="card" id="tuple"><div class="tag">Lecture 6 · pages 8–13, 36</div><h2>2. Tuples <span class="term-ar">(التجميعات)</span> — ordered but immutable</h2><p>A tuple is ordered, indexed and repeatable like a list. Its elements cannot be replaced, added or removed after creation.</p><pre>point = (2, 5)
+print(point[0])  # 2
+point[0] = 9     # TypeError</pre><h3>The one-element tuple</h3><pre>a = ("one item")
+print(type(a))   # str
+
+b = ("one item",)
+print(type(b))   # tuple</pre><p>The comma makes it a tuple. Parentheses alone do not.</p><h3>Operations</h3><pre>t = (1, 2, 3)
+t2 = t + (4, 5)  # (1, 2, 3, 4, 5)
+t3 = t * 2       # (1, 2, 3, 1, 2, 3)
+
+temp = list(t)
+temp[0] = 99
+t = tuple(temp)  # (99, 2, 3)</pre><p>You can index, slice, loop over, test membership, concatenate and repeat tuples. You may convert to a list, edit that list, then convert back.</p><h3>Packing, unpacking and swapping</h3><pre>student = ("Ahmad", "Wael", "Lana")  # packing
+first, second, third = student      # unpacking
+
+x = "Ahmad"
+y = "Wael"
+x, y = y, x                          # swapping</pre><p>Unpacking assigns values to corresponding variables. In ordinary unpacking, the number of targets must match the number of values.</p><div class="warn"><b>Immutable does not mean unusable.</b> You can read, slice and iterate over a tuple. You cannot change its elements in place.</div></section>
+<section class="card" id="set"><div class="tag">Lecture 6 · pages 14–17, 37–42</div><h2>3. Sets <span class="term-ar">(المجموعات)</span> — uniqueness without positions</h2><p>A set stores unique elements. Duplicates collapse. It is mutable, but has no positional indexing or reliable display order.</p><pre>values = {1, 2, 7, 7, 7, 5, 5, 8, 3}
+print(len(values))  # 6</pre><div class="warn"><b>Empty set:</b> <code>{}</code> creates an empty dictionary. Use <code>set()</code>.</div><pre>empty_set = set()
+numbers = {1, 2, 3}
+# numbers[0] -> TypeError: set is not subscriptable</pre><h3>Set operations</h3><div class="grid"><div class="mini"><b>Union — <code>|</code></b><p>Everything in either set.</p><pre>A | B</pre></div><div class="mini"><b>Intersection — <code>&amp;</code></b><p>Only shared elements.</p><pre>A &amp; B</pre></div><div class="mini"><b>Difference — <code>-</code></b><p>In left set, not right.</p><pre>A - B</pre></div><div class="mini"><b>Symmetric difference — <code>^</code></b><p>In either set, not both.</p><pre>A ^ B</pre></div></div><pre>A = {1, 2, 3, 5}
+B = {2, 4, 5, 6}
+A | B  # {1,2,3,4,5,6}
+A & B  # {2,5}
+A - B  # {1,3}
+A ^ B  # {1,3,4,6}</pre><h3>Methods and subset</h3><pre>skills = {"Python", "SQL", "Git"}
+skills.add("SAS")            # one item
+skills.remove("Git")         # error if absent
+skills.discard("R")          # safe if absent
+skills.update(["R","Scala"]) # multiple items
+
+small = {"Python", "SQL"}
+large = {"Python", "SQL", "Git"}
+small.issubset(large)   # True
+large.issuperset(small) # True</pre><p>Other lecture methods: <code>union()</code>, <code>intersection()</code>, <code>difference()</code>, <code>isdisjoint()</code>, <code>issubset()</code>, <code>issuperset()</code>, and <code>clear()</code>. <code>A.issubset(B)</code> asks whether every element of A is also in B; it does not ask whether A and B are equal.</p></section>
+<section class="card" id="dict"><div class="tag">Lecture 6 · pages 18–23, 42–45</div><h2>4. Dictionaries <span class="term-ar">(القواميس)</span> — keys point to values</h2><p>A dictionary stores pairs in the form <code>key: value</code>. Keys must be immutable/hashable; strings and numbers are common keys. A list cannot be a key.</p><pre>player = {"name": "Bilel", "country": "Algeria", "score": 86}
+print(player["name"])   # Bilel
+player["name"] = "Ahmad" # update existing key
+player["age"] = 20       # add new key</pre><p>Square brackets retrieve by key. A missing key raises <code>KeyError</code>.</p><pre>player.get("name")              # 'Ahmad'
+player.get("height")             # None
+player.get("height", "Unknown")  # 'Unknown'</pre><div class="note"><b>Why get()?</b> It supplies a fallback for a missing key instead of immediately raising KeyError.</div><h3>keys, values and items</h3><pre>player.keys()    # keys view
+player.values()  # values view
+player.items()   # (key, value) pairs
+
+for key, value in player.items():
+    print(key, value)</pre><p>Use <code>if key in dictionary</code> to test keys. To test values, the lecture demonstrates <code>value in dictionary.values()</code>.</p><h3>Changing and removing</h3><pre>scores = {"Ali": 80, "Rama": 95}
+scores["Ali"] = 88
+scores.update({"Samer": 91})
+scores.pop("Rama")
+del scores["Ali"]
+scores.clear()</pre><p><code>copy()</code> creates a shallow copy. <code>sorted(dictionary)</code> returns a sorted list of keys; <code>sorted(dictionary.items())</code> sorts key-value pairs when keys are comparable.</p><h3>Repeated keys</h3><pre>data = {"Greeting": "Hello", "Test": [1, 2, 3],
+        "Greeting": "Hi"}
+# 'Greeting' has the value 'Hi'</pre><p>A dictionary cannot retain two separate entries with the same key. A later value replaces the earlier one.</p><div class="warn"><b>Dictionary is not a list.</b> <code>data[0]</code> means “value stored under key 0”, not “first item”.</div></section>
+<section class="card" id="compare"><div class="tag">Lecture 6 · pages 22–23</div><h2>Compare the four collections</h2><table><tr><th>Property</th><th>List</th><th>Tuple</th><th>Set</th><th>Dict</th></tr><tr><td>Access</td><td>Index</td><td>Index</td><td>Membership</td><td>Key</td></tr><tr><td>Mutable</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Repeated values</td><td>Yes</td><td>Yes</td><td>No</td><td>Values yes; keys unique</td></tr><tr><td>Creation</td><td><code>[]</code> / <code>list()</code></td><td><code>()</code> / <code>tuple()</code></td><td><code>{1,2}</code> / <code>set()</code></td><td><code>{"a":1}</code> / <code>dict()</code></td></tr></table><div class="trace"><b>Selection rule:</b> positions and duplicates → list; fixed sequence → tuple; unique membership/set mathematics → set; labels mapped to values → dictionary.</div></section>
+<section class="card" id="freq"><div class="tag">Lecture 6 · pages 24–26, 41–45</div><h2>Putting collections to work: word frequency</h2><p>The lecture exercise reads a text file, splits it into words, removes stopwords, then counts each remaining word. It combines a list, set, dictionary, loop, lambda and filter.</p><ol><li>Read the text and split it into a list of words.</li><li>Read stopwords and convert them to a set.</li><li>Filter out words found in the stopword set.</li><li>Create an empty dictionary.</li><li>For each remaining word, increment its count.</li></ol><pre>text_file = open("pythonHistory.txt", "r")
+words = text_file.read().split()
+
+stop_file = open("stopwords.txt", "r")
+stopwords = set(stop_file.read().split())
+
+words = list(filter(
+    lambda word: word not in stopwords,
+    words
+))
+
+frequency = {}
+for word in words:
+    if word in frequency:
+        frequency[word] = frequency[word] + 1
+    else:
+        frequency[word] = 1</pre><p>Why a set? The program repeatedly asks whether a word exists among the stopwords. Why a dictionary? Each word is a key, and its frequency is the value.</p><div class="note"><b>Counting loop:</b> If the word is already a key, increase its count. Otherwise, create that key with count 1.</div><p>The closing lecture material also practises set operations and a contacts dictionary using <code>get</code>, <code>update</code>, <code>pop</code>, <code>keys</code>, <code>values</code>, <code>items</code>, sorting and <code>clear</code>.</p></section>
+<section class="card" id="l7"><div class="tag">Lecture 7 · pages 1–18</div><h2>Subprograms <span class="term-ar">(البرامج الجزئية)</span> and lambda: why functions matter</h2><p>A subprogram is a named, reusable part of a program that performs a task. Python functions let us divide a large problem into smaller parts that can be understood, tested and reused.</p></section>
+<section class="card" id="func"><div class="tag">Lecture 7 · pages 3–4, 14</div><h2>1. Defining and calling functions <span class="term-ar">(الدوال)</span></h2><pre>def greet(name):
+    print("Hello", name)
+
+greet("Rama")</pre><p><code>def</code> defines the function. The indented body runs when called. Defining a function does not itself execute its body.</p><h3>Parameters, arguments and return</h3><pre>def square(number):       # parameter
+    result = number * number
+    return result
+
+answer = square(5)        # argument is 5
+print(answer)             # 25</pre><p>A parameter is the name in the definition; an argument is the value supplied at the call. <code>return</code> sends a result back and ends that call.</p><div class="warn"><b>Return is not print.</b> <code>print()</code> displays something. <code>return</code> gives a value to the calling code so it can store or reuse it.</div><h3>Accumulator example: factorial</h3><pre>def fact(n):
+    f = 1
+    for i in range(1, n):
+        f = f * i
+    return f</pre><p>The lecture introduces factorial and combinations. Trace the accumulator <code>f</code> after each iteration. When reproducing the lecture's printed example, follow its exact range and formula.</p><h3>Sorting as a subprogram</h3><p>The lecture's <code>bubbleSort(a)</code> repeatedly compares neighbouring elements and swaps them if they are out of order.</p><pre>def bubbleSort(a):
+    n = len(a)
+    if n == 0:
+        return []
+    for i in range(0, n):
+        for j in range(0, n-i-1):
+            if a[j] > a[j+1]:
+                t = a[j]
+                a[j] = a[j+1]
+                a[j+1] = t
+    return a</pre><div class="trace"><b>One pass:</b> compare a neighbouring pair. If left is greater, swap. Repeat across the list; repeated passes move larger values towards the end.</div></section>
+<section class="card" id="params"><div class="tag">Lecture 7 · pages 5–6, 15–17</div><h2>2. Parameter passing <span class="term-ar">(تمرير الوسطاء)</span> — the part to understand</h2><p>The lecture introduces pass by value and pass by reference as general language concepts. For Python, the most useful question is: did the function mutate the received object, or merely rebind its local parameter name?</p><h3>Immutable argument: local rebinding</h3><pre>def update(x):
+    x = 10
+    print("x =", x)
+
+a = 2
+update(a)        # x = 10
+print("a =", a)  # a = 2</pre><p>The function assigns a new integer to its local name <code>x</code>. The caller's <code>a</code> remains 2.</p><h3>Mutable argument: mutate shared object</h3><pre>def update(x):
+    x.append(4)
+
+a = [1, 2, 3]
+update(a)
+print(a)  # [1, 2, 3, 4]</pre><p>The list itself was modified. The caller sees the change because both names refer to that list object.</p><h3>Rebinding a mutable parameter</h3><pre>def update(x):
+    x = [5, 6, 7]
+
+a = [1, 2, 3]
+update(a)
+print(a)  # [1, 2, 3]</pre><p>The local name <code>x</code> now refers to a new list. The original list was not mutated.</p><table><tr><th>Inside function</th><th>Caller sees change?</th><th>Why</th></tr><tr><td><code>x.append(4)</code></td><td>Yes</td><td>Mutates shared list.</td></tr><tr><td><code>x[0] = 9</code></td><td>Yes</td><td>Mutates shared list.</td></tr><tr><td><code>x = [5,6,7]</code></td><td>No</td><td>Rebinds local name.</td></tr><tr><td><code>x = 10</code></td><td>No</td><td>Rebinds local name.</td></tr></table><div class="note"><b>Mental model:</b> The function has access to an object. Mutating it can be visible to the caller. Reassigning the local parameter name does not reassign the caller's variable.</div><h3>Default and keyword arguments</h3><pre>def printBill(item, price, qty=1):
+    print("You bought", qty, item)
+    print("Total", qty * price)
+
+printBill("Phone", 899)              # default qty
+printBill("Phone", 899, 3)           # positional
+printBill("Phone", price=899, qty=2) # keyword</pre><p>A default is used when the argument is omitted. Keyword arguments identify parameters by name.</p></section>
+<section class="card" id="scope"><div class="tag">Lecture 7 · pages 6–8</div><h2>3. Nested functions and variable scope <span class="term-ar">(التوابع الداخلية ومجال الرؤية)</span></h2><p>A nested function is defined inside another function. Scope is the region in which a variable name can be accessed.</p><pre>def outer():
+    x = 5
+    def inner():
+        x = 9
+        print("inner:", x)
+    inner()
+    print("outer:", x)
+
+outer()
+# inner: 9
+# outer: 5</pre><p>The inner <code>x</code> is local to the inner function. It does not overwrite the outer function's variable.</p><h3>global — module-level variable</h3><pre>x = 5
+def change():
+    global x
+    x = 9
+change()
+print(x)  # 9</pre><p><code>global x</code> makes assignments inside the function refer to the module-level name.</p><h3>nonlocal — enclosing function variable</h3><pre>x = 5
+def outer():
+    x = 10
+    def inner():
+        nonlocal x
+        x = 15
+    inner()
+    print(x)  # 15
+outer()
+print(x)      # 5</pre><p><code>nonlocal</code> refers to a variable in an enclosing function scope. It is not the same as <code>global</code>.</p><table><tr><th>Keyword</th><th>Scope</th><th>Use</th></tr><tr><td><code>global</code></td><td>Module/global</td><td>Assign to module-level name.</td></tr><tr><td><code>nonlocal</code></td><td>Nearest enclosing function</td><td>Assign to a name in an outer function.</td></tr></table><div class="warn"><b>Exam trap:</b> Same spelling does not guarantee same variable. Check where each name was defined and whether a scope keyword changes the binding.</div></section>
+<section class="card" id="lambda"><div class="tag">Lecture 7 · pages 9, 12</div><h2>4. Lambda <span class="term-ar">(التابع المجهول)</span> — a small anonymous function</h2><p>A lambda is a compact function expression without a separately declared function name. It is useful when a short function is passed to another function.</p><pre>def cube(x):
+    return x ** 3
+
+cube_lambda = lambda x: x ** 3
+print(cube_lambda(3))  # 27</pre><p>Shape: <code>lambda parameters : expression</code>. The expression's value is returned automatically. It is not a loop; it defines a small function.</p><div class="note">Use <code>def</code> for a meaningful reusable function or multiple statements. Use <code>lambda</code> for a short expression, often with <code>filter</code> or <code>map</code>.</div></section>
+<section class="card" id="fmr"><div class="tag">Lecture 7 · pages 9–11</div><h2>5. filter(), map() and reduce()</h2><p>All three can receive another function as an argument. That is the central idea: a function can itself be passed as data.</p><h3>filter — keep items that pass a test</h3><pre>numbers = [1, 2, 3, 4, 5, 6]
+result = list(filter(lambda x: x < 4, numbers))
+print(result)  # [1, 2, 3]</pre><p>For each item, the condition is evaluated. True means keep it; false means exclude it. Filter does not transform the item.</p><div class="trace"><b>Trace:</b> 1&lt;4 → keep; 2&lt;4 → keep; 3&lt;4 → keep; 4, 5, 6 fail and are removed.</div><h3>map — transform every item</h3><pre>numbers = [1, 2, 3, 4]
+result = list(map(lambda x: x ** 2, numbers))
+print(result)  # [1, 4, 9, 16]</pre><p>Map applies the function to every element and produces a corresponding result for each input.</p><h3>reduce — combine items into one result</h3><pre>from functools import reduce
+numbers = [1, 2, 3, 4]
+result = reduce(lambda x, y: x + y, numbers)
+print(result)  # 10</pre><div class="trace"><b>Step by step:</b> 1+2=3; then 3+3=6; then 6+4=10. One accumulated result remains.</div><p>The lecture notes that <code>reduce</code> is in <code>functools</code>, so import it first.</p><table><tr><th>Function</th><th>Question</th><th>Result</th></tr><tr><td><code>filter(f, items)</code></td><td>Which items stay?</td><td>Some original items</td></tr><tr><td><code>map(f, items)</code></td><td>What does each item become?</td><td>One transformed result per item</td></tr><tr><td><code>reduce(f, items)</code></td><td>How do items combine?</td><td>One accumulated result</td></tr></table></section>
+<section class="card" id="builtins"><div class="tag">Lecture 6 · pages 27–30; Lecture 7 · page 11</div><h2>6. Built-in functions worth recognising</h2><p>The lecture lists many built-ins. Start with those used throughout these topics.</p><table><tr><th>Function</th><th>Meaning</th><th>Example</th></tr><tr><td><code>len(x)</code></td><td>Number of items</td><td><code>len([2,4,6]) → 3</code></td></tr><tr><td><code>str(x)</code></td><td>String representation</td><td><code>str(12) → "12"</code></td></tr><tr><td><code>list(x)</code></td><td>Convert to list</td><td><code>list("cat")</code></td></tr><tr><td><code>tuple(x)</code></td><td>Convert to tuple</td><td><code>tuple([1,2])</code></td></tr><tr><td><code>set(x)</code></td><td>Unique values</td><td><code>set([1,1,2])</code></td></tr><tr><td><code>dict(x)</code></td><td>Build dictionary from pairs</td><td><code>dict([('a',1)])</code></td></tr><tr><td><code>min/max</code></td><td>Smallest/largest item</td><td><code>max([2,9,4]) → 9</code></td></tr><tr><td><code>sum(x)</code></td><td>Sum numeric items</td><td><code>sum([2,3]) → 5</code></td></tr><tr><td><code>sorted(x)</code></td><td>New sorted list</td><td><code>sorted([3,1])</code></td></tr><tr><td><code>any(x)</code></td><td>True if at least one item is truthy</td><td><code>any([0,False,4]) → True</code></td></tr><tr><td><code>all(x)</code></td><td>True if every item is truthy</td><td><code>all([1,True,0]) → False</code></td></tr><tr><td><code>enumerate(x)</code></td><td>Index–item pairs</td><td>Useful in indexed loops</td></tr><tr><td><code>zip(a,b)</code></td><td>Pairs items from iterables</td><td>Parallel sequences</td></tr></table><div class="warn"><b>Important:</b> <code>list.sort()</code> changes the existing list. <code>sorted(list)</code> returns a new sorted list. Do not assume an in-place method returns the changed collection.</div><p><code>any()</code> needs one truthy item. <code>all()</code> needs every item to be truthy.</p></section>
+<section class="card" id="exam"><h2>How to trace code under exam conditions</h2><ol><li><b>Mark the type.</b> List, tuple, set, dictionary or scalar?</li><li><b>Follow lines in order.</b> Do not jump to the final print.</li><li><b>Watch mutation.</b> <code>append</code>, <code>add</code>, <code>update</code> and item assignment can change an existing object.</li><li><b>Watch new objects.</b> Conversion, slicing, concatenation and copying can create another object.</li><li><b>Check return values.</b> An in-place method may return <code>None</code>.</li><li><b>For functions, track local names.</b> Separate the caller's variable from the parameter.</li><li><b>For filter/map/reduce, trace each application.</b> Especially reduce: write the accumulator at each step.</li></ol><h3>Five quick checks</h3>
+<details><summary>1. What is printed?</summary><pre>x = [1, 2]
+y = x
+y.append(3)
+print(x)</pre><b>Answer:</b> <code>[1, 2, 3]</code>. Both names refer to the same list.</details>
+<details><summary>2. What is printed?</summary><pre>t = (4, 5, 6)
+print(t[1:])</pre><b>Answer:</b> <code>(5, 6)</code>. Tuple slicing preserves tuple type.</details>
+<details><summary>3. What is the length?</summary><pre>s = {2, 2, 3, 3, 3, 4}
+print(len(s))</pre><b>Answer:</b> <code>3</code>. A set stores distinct values once.</details>
+<details><summary>4. What is printed?</summary><pre>d = {"a": 1, "b": 2}
+d["a"] = 9
+print(d["a"])</pre><b>Answer:</b> <code>9</code>. The existing key is updated.</details>
+<details><summary>5. What is printed?</summary><pre>from functools import reduce
+print(reduce(lambda x, y: x * y, [2, 3, 4]))</pre><b>Answer:</b> <code>24</code>. First 2×3=6, then 6×4=24.</details>
+<div class="note"><b>Last word:</b> When two options look plausible, do not guess which one “feels Pythonic”. Trace the object. Python is literal; follow the references and it will usually show you what happened.</div></section>
+<footer>PROG2 · Lecture 6 (pages 1–45) · Lecture 7 (pages 1–18)</footer>
+</main></div>
+<script>function allDetails(v){document.querySelectorAll("details").forEach(x=>x.open=v)}</script></body></html>
